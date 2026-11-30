@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세우시황 × 금융 공공 API</title>
+<style>
+:root{--bg:#0f1b2d;--card:#16263d;--line:#24395a;--txt:#e8eef7;--sub:#9fb0c8;--ac:#ff9f43;--ok:#2ecc9a;--wait:#f6c453;--key:#FFD166}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;line-height:1.65;font-size:16px}
+.w{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:24px;margin:6px 0 4px}h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--ac)}h3{font-size:16px;margin:16px 0 6px;color:var(--key)}
+.sub{color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:rgba(46,204,154,.18);color:var(--ok)}.wait{background:rgba(246,196,83,.18);color:var(--wait)}.new{background:rgba(255,159,67,.18);color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--sub);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:#ff6b6b}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+code{background:#0b1524;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;word-break:break-all}
+.ex{background:#0b1524;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;white-space:pre-line}
+.hl{color:var(--ac);font-weight:700}
+details{margin:8px 0}summary{cursor:pointer;color:var(--key)}
+.foot{color:var(--sub);font-size:13px;margin-top:40px}
+nav a{color:var(--sub);font-size:13px;margin-right:10px;text-decoration:none}
+</style></head><body><div class="w">
+
+<div class="sub">2026-11-30 · 파라케이노 정리</div>
+<h1>세우시황 × 금융 공공 API</h1>
+<div class="sub">목적: 예쁜❤️세은님의 「세우시황」 텔레 채널에 공식 숫자 붙이기 · 채권·상품 포함</div>
+<nav><a href="#use">세우시황 활용</a><a href="#a">한눈에</a><a href="#dart">금감원</a><a href="#ecos">한은</a><a href="#krx">거래소</a><a href="#bond">채권</a><a href="#cmdty">상품</a><a href="#more">더 볼 곳</a><a href="#how">쓰는 법</a></nav>
+
+<h2 id="a">한눈에</h2>
+<table>
+<tr><th>기관</th><th>이름</th><th>상태</th><th>잘하는 것</th></tr>
+<tr><td>금감원</td><td>OpenDART</td><td><span class="tag ok">연결됨</span></td><td>상장사 공시 · 재무 · 지분</td></tr>
+<tr><td>한국은행</td><td>ECOS</td><td><span class="tag ok">연결됨</span></td><td>금리 · 채권 수익률 · 환율 · 물가 · 원자재</td></tr>
+<tr><td>거래소</td><td>KRX Open API</td><td><span class="tag ok">일부 승인</span></td><td>지수 · 종목 공식 종가</td></tr>
+</table>
+<div class="card">KRX는 오늘 <b>지수·주식 일별</b>이 승인됐어요. <b>채권 · 일반상품(금·석유·배출권) · 선물옵션 · ETF</b>는 아직 신청 전이라, 채권·상품 쪽은 신청하면 1~2일 뒤 열려요.</div>
+
+<h2 id="dart">1. 금감원 OpenDART</h2>
+<div class="card">
+<b>불러온 것</b>: 보유·관심 종목의 새 공시(하루 2번 08:17·16:07)<br>
+예) 삼성전자 11/30 공시: 임원·주요주주 소유상황보고서 · 대규모기업집단현황공시
+</div>
+<h3>더 꺼낼 수 있는 것</h3>
+<ul>
+<li><b>주요사항보고서</b>: 유상·무상증자, 자사주, 합병·분할</li>
+<li><b>회사채·CB·BW 발행</b>: 전환사채·신주인수권부사채 발행 결정, 전환가액 조정 <span class="tag new">채권</span></li>
+<li><b>증권신고서(채무증권)</b>: 회사채 공모 발행 금리·규모 <span class="tag new">채권</span></li>
+<li><b>단일판매·공급계약</b>: 수주 금액, 매출 대비 비율</li>
+<li><b>재무제표</b>: 분기 매출·영업이익·부채비율·이자보상배율(크레딧 체크)</li>
+<li><b>지분공시</b>: 5% 대량보유, 임원 매매 · <b>배당</b></li>
+</ul>
+<div class="sub">하루 2만 건 무료 · 키 즉시 발급</div>
+
+<h2 id="ecos">2. 한국은행 ECOS</h2>
+<div class="card">
+<b>불러온 것</b>: 실제 받은 값
+<table>
+<tr><th>지표</th><th class="n">값</th><th>기준</th></tr>
+<tr><td>한국은행 기준금리</td><td class="n hl">3.25%</td><td>11/27</td></tr>
+<tr><td>원/달러(종가)</td><td class="n">1,337.9원</td><td>11/27</td></tr>
+<tr><td>원/100엔 · 원/유로</td><td class="n">840.92 · 1,466.9원</td><td>11/30</td></tr>
+<tr><td>소비자심리지수</td><td class="n">103.1</td><td>11월</td></tr>
+<tr><td>경제성장률(전기 대비)</td><td class="n">1.0%</td><td>3분기</td></tr>
+<tr><td>경상수지</td><td class="n">614.6억 달러</td><td>9월</td></tr>
+<tr><td>외환보유액</td><td class="n">4,431.6억 달러</td><td>10월</td></tr>
+</table>
+기준금리 흐름: 6월 2.50 → 7월 2.75 → 8월 3.00 → 11월 <span class="hl">3.25</span>
+</div>
+<ul><li><b>100대 통계지표</b>를 한 번에 받을 수 있어요(금리·통화량·환율·주가·성장·물가·고용·국제수지 · 오늘 100개 다 받아짐)</li>
+<li>물가(CPI·근원·생산자·수출입물가) · 대출금리·연체율 · 경기 선행·동행지수 · 투자자예탁금</li></ul>
+
+<h2 id="krx">3. 거래소 KRX Open API</h2>
+<div class="card">
+<b>불러온 것</b>: 11/27(금) 공식 종가
+<table>
+<tr><th>항목</th><th class="n">종가</th><th class="n">등락</th></tr>
+<tr><td>코스피</td><td class="n">4,915.68</td><td class="n up">+4.34%</td></tr>
+<tr><td>코스피200</td><td class="n">758.51</td><td class="n up">+4.32%</td></tr>
+<tr><td>SK하이닉스</td><td class="n">1,110,000</td><td class="n up">+5.41%</td></tr>
+<tr><td>삼성전자</td><td class="n">179,100</td><td class="n up">+4.55%</td></tr>
+</table>
+유가증권 935종목 · 코스닥 1,836종목 · 지수 40여 개를 한 번에 받아요
+</div>
+<table>
+<tr><th>묶음</th><th>내용</th><th>상태</th></tr>
+<tr><td>지수 · 주식 · 종목정보</td><td>종가·등락·거래대금·시총·상장주식수</td><td><span class="tag ok">됨</span></td></tr>
+<tr><td><b>채권</b></td><td>국채전문유통시장 · 일반채권 · 소매채권 일별(종목별 수익률·거래량)</td><td><span class="tag wait">신청 필요</span></td></tr>
+<tr><td><b>일반상품</b></td><td>KRX 금시장(g당 금값) · 석유시장 · 탄소배출권 일별</td><td><span class="tag wait">신청 필요</span></td></tr>
+<tr><td>파생</td><td>코스피200 선물·옵션 · 국채선물 · 금리·통화선물</td><td><span class="tag wait">신청 필요</span></td></tr>
+<tr><td>ETP</td><td>ETF·ETN 일별(채권 ETF·원자재 ETF 포함)</td><td><span class="tag wait">신청 필요</span></td></tr>
+</table>
+<div class="sub">하루 1만 건 · 다음 날 아침 확정 · 외국인·기관 매매(투자자별)는 이 API에 없음</div>
+
+<h2 id="bond">4. 채권 — 지금 바로 되는 것</h2>
+<div class="card">
+<b>ECOS 시장금리(일별)</b>: 11/27 실제 값
+<table>
+<tr><th>만기·종류</th><th class="n">수익률</th></tr>
+<tr><td>콜(1일)</td><td class="n">3.305%</td></tr>
+<tr><td>CD 91일</td><td class="n">3.40%</td></tr>
+<tr><td>산금채 1년</td><td class="n">3.902%</td></tr>
+<tr><td>국고채 3년</td><td class="n">3.685%</td></tr>
+<tr><td>국고채 5년</td><td class="n">3.734%</td></tr>
+<tr><td>국고채 10년</td><td class="n">3.832%</td></tr>
+<tr><td>국고채 20년</td><td class="n">3.965%</td></tr>
+<tr><td>국고채 30년</td><td class="n">3.900%</td></tr>
+<tr><td>회사채 3년 AA-</td><td class="n">4.34%</td></tr>
+<tr><td>회사채 3년 BBB-</td><td class="n hl">10.18%</td></tr>
+</table>
+</div>
+<h3>여기서 바로 뽑는 지표</h3>
+<ul>
+<li><b>장단기 금리차</b> 국고 10년−3년 = <span class="hl">+14.7bp</span>(평평함) · 30년−10년 = −6.8bp(초장기 역전)</li>
+<li><b>크레딧 스프레드</b> AA−국고3년 = <span class="hl">65.5bp</span> · BBB−AA = 584bp(투기등급 불안 체크)</li>
+<li><b>기준금리 대비</b> 국고 3년 − 기준금리 = +43.5bp(시장은 추가 인상 쪽 반영)</li>
+<li>매일 전일 대비 bp 변화 · 주간 변화 · 52주 최고·최저 대비 위치</li>
+</ul>
+
+<h2 id="cmdty">5. 상품(원자재) — 지금 바로 되는 것</h2>
+<div class="card">
+<b>ECOS 국제원자재가격(월)</b>: 두바이유 111.18달러 · 금 4,102달러/oz (10월)<br>
+<span class="sub">월 평균이라 느림. 일별은 아래 「더 볼 곳」의 KRX 일반상품·오피넷·FRED가 맞아요</span>
+</div>
+<ul>
+<li><b>수출입물가지수</b>(ECOS): 원자재값이 국내 물가로 넘어오는 속도</li>
+<li><b>교역조건</b>(ECOS): 순상품교역조건 117.12 (10월)</li>
+<li><b>원/달러 × 유가</b>를 같이 보면 원화 기준 원가 압력</li>
+</ul>
+
+<h2 id="use">6. 세우시황에 붙일 수 있는 것</h2>
+<div class="sub">세우시황 글에 공식 숫자를 붙이거나, 맥이 초안 카드를 만들어 세은님께 먼저 보내는 방식(올리는 건 세은님)</div>
+<div class="card">
+<h3>① 아침 시황 카드 (매일 07:30)</h3>
+<div class="ex">📈 11/27(금) 마감
+코스피 4,915.68 (+4.34%) · 코스닥 708.99
+원/달러 1,337.9
+
+💵 채권
+국고 3년 3.685% · 10년 3.832%
+10−3년 +14.7bp · AA 스프레드 65.5bp
+
+🛢 상품
+두바이 · 금 · 구리 (전일 대비)
+
+📋 어제 주요 공시: 수주·자사주·유증·CB</div>
+<div class="sub">KRX(시세) + ECOS(금리·환율) + DART(공시) + 상품 일별</div>
+</div>
+<div class="card">
+<h3>② 채권 데일리 (장 마감 뒤)</h3>
+<ul><li>국고 3·5·10·30년 수익률 곡선 + 전일 대비 bp</li>
+<li>크레딧 스프레드(AA·BBB) 흐름</li>
+<li>당일 회사채·CB 발행 공시(DART): 발행 금리·규모</li>
+<li>KRX 채권 신청 뒤: 장내 국채 거래량 상위, 소매채권 수익률</li></ul>
+</div>
+<div class="card">
+<h3>③ 원자재 한 장 (주 1회 · 크게 움직일 때)</h3>
+<ul><li>유가·금·구리·천연가스 주간 등락 · 원화 환산</li>
+<li>국내 휘발유·경유 값(오피넷) · KRX 금 g당 값과 국제 금값 괴리(김치 프리미엄)</li>
+<li>관련주 묶음: 정유·해운·비철 같이 보기</li></ul>
+</div>
+<div class="card">
+<h3>④ 경제지표·금통위</h3>
+<ul><li>CPI·성장률·경상수지 발표되면 「전월 대비」 붙여 한 통</li>
+<li>금통위 날 결과 + 국고 3년 반응</li>
+<li>미국 CPI·고용·FOMC 결과(FRED) 다음 날 아침</li></ul>
+</div>
+<div class="card">
+<h3>⑤ 주간 시황브리핑 숫자 자동 채우기</h3>
+<ul><li>아침 회의 2분 브리핑의 주간 등락·금리·환율·원자재 칸을 공식 값으로 미리 채움</li>
+<li>뉴스 정리는 지금처럼, 숫자만 자동</li></ul>
+</div>
+
+<h2 id="more">7. 추가로 검토해 볼 곳</h2>
+<table>
+<tr><th>곳</th><th>무엇</th><th>쓸모</th></tr>
+<tr><td><b>금투협 채권정보센터·FreeSIS</b></td><td>민평 수익률 · 등급별 금리 · 장외 거래 · 발행·만기 통계</td><td><span class="tag new">채권</span> 장외가 국내 채권 거래의 대부분</td></tr>
+<tr><td><b>공공데이터포털 금융위</b></td><td>채권시세정보 · 일반상품시세정보 · 파생상품시세 · 주식시세(하루 늦음)</td><td><span class="tag new">채권·상품</span> 키 하나로(이미 있음) 신청만</td></tr>
+<tr><td><b>KRX 채권·일반상품·파생</b></td><td>국채 장내 · 금·석유·배출권 · 국채선물</td><td><span class="tag new">채권·상품</span> 지금 키에 서비스 신청만</td></tr>
+<tr><td><b>한국석유공사 오피넷</b></td><td>국내 휘발유·경유 값 · 국제 유가(두바이·브렌트·WTI) 일별</td><td><span class="tag new">상품</span> 무료 키</td></tr>
+<tr><td><b>한국광해광업공단 KOMIS</b></td><td>구리·니켈·리튬·희토류 등 광물 가격</td><td><span class="tag new">상품</span> 2차전지·비철 연결</td></tr>
+<tr><td><b>조달청 비축물자</b></td><td>비철금속 국제가격 일별</td><td><span class="tag new">상품</span></td></tr>
+<tr><td><b>미국 FRED</b></td><td>미 국채 2·10·30년 · 하이일드 스프레드 · WTI · 연준 금리 · CPI·고용</td><td><span class="tag new">채권·상품</span> 무료 키 · 글로벌 비교</td></tr>
+<tr><td><b>미국 EIA</b></td><td>원유·휘발유 재고(매주 수요일)</td><td><span class="tag new">상품</span> 유가 이벤트</td></tr>
+<tr><td><b>CFTC COT</b></td><td>선물 포지션(투기 순매수) · 원유·금·국채</td><td>심리 지표 · 매주</td></tr>
+<tr><td>예탁결제원 SEIBro</td><td>배당 · 해외주식 결제(서학개미) · 채권 발행·상환</td><td>공공데이터포털 경유</td></tr>
+<tr><td>관세청 · 산업부</td><td>10일·20일 수출입 잠정치</td><td>반도체 수출 선행</td></tr>
+</table>
+<div class="sub">채권·상품이 목적이면 순서 추천: ① KRX 채권·일반상품 서비스 신청 → ② 공공데이터포털 금융위 채권·일반상품시세 → ③ FRED·오피넷 키</div>
+
+<h2 id="how">8. 어떻게 쓰나</h2>
+<div class="card">
+<b>가장 쉬운 길</b>: 원하는 카드(①~⑤)를 고르면 맥이 매일 받아 초안을 세은님께 먼저 보내요. 고쳐서 세우시황에 올리시면 돼요.<br><br>
+<b>직접 써 보고 싶으면</b>
+<ul>
+<li>OpenDART: <code>opendart.fss.or.kr</code> → 인증키 신청(즉시)</li>
+<li>ECOS: <code>ecos.bok.or.kr/api</code> → 인증키 신청(즉시) · 통계 코드 검색에서 코드 고르기</li>
+<li>KRX: <code>openapi.krx.co.kr</code> → 키 신청 뒤 <b>서비스마다 이용 신청</b>(승인 1~2일)</li>
+<li>엑셀: 데이터 → 웹에서 가져오기에 주소를 넣으면 표로 들어와요(ECOS가 제일 쉬움)</li>
+</ul>
+<details><summary>주소 예시(ECOS 국고채 10년 일별)</summary>
+<div class="ex">ecos.bok.or.kr/api/StatisticSearch/[내 키]/json/kr/1/30/817Y002/D/20261101/20261130/010210000</div>
+</details>
+</div>
+
+<div class="foot">숫자는 각 기관 API에서 11/30 받은 값 그대로예요 · 스프레드는 그 값으로 계산 · 투자 판단 자료 아님</div>
+</div></body></html>

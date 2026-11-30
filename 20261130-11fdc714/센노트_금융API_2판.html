@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>센노트 × 금융 공공 API — 2판</title>
+<style>
+body{font-family:-apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif;background:#0f1424;color:#e8ebf5;margin:0;padding:18px;line-height:1.6;font-size:16px}
+h1{font-size:22px;margin:4px 0}h2{font-size:18px;margin:26px 0 8px;color:#ffd36b;border-bottom:1px solid #2a3150;padding-bottom:4px}
+.sub{color:#9aa3c0;font-size:14px}.card{background:#182039;border-radius:14px;padding:14px 16px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #2a3150;padding:6px 4px;text-align:left;vertical-align:top}
+th{color:#9aa3c0;font-weight:600}.ok{color:#6be3a4}.new{color:#ffd36b}.no{color:#ff8a8a}.mono{font-family:ui-monospace,Menlo,monospace;background:#0b1020;border-radius:10px;padding:10px;white-space:pre-wrap;font-size:13px}
+b{color:#fff}
+</style></head><body>
+<h1>센노트 × 금융 공공 API</h1>
+<div class="sub">2판 · 2026-11-30 · 1판의 「세우시황」 → 실제 채널 <b>「센노트_숫자로 읽는 아침」</b>(구독 34) 기준으로 다시 씀</div>
+
+<div class="card"><b>결론</b><br>
+센노트는 이미 숫자가 촘촘해요(데일리 시황 · 마켓 포인트 · 표·그래프 HTML). 그래서 2판은 <b>새 채널을 만드는 안이 아니라</b>,
+지금 꼴 그대로 ① 출처를 공식 값으로 바꾸고 ② 빠진 칸 몇 개를 공식 API로 채우는 안이에요.</div>
+
+<h2>1. 지금 센노트에 있는 것 (11/30 두 통)</h2>
+<table>
+<tr><th>절</th><th>지금 출처</th><th>API로 바꾸면</th></tr>
+<tr><td>미국 증시 · VIX</td><td>Yahoo · Cboe</td><td class="ok">그대로 둠(해외는 공공 API 없음 · FRED 는 하루 늦음)</td></tr>
+<tr><td>해외 한국물 · 환율</td><td>네이버(Reuters) · Yahoo</td><td class="new">원/달러·원/엔·원/유로 → <b>한은 ECOS</b> 공식 종가</td></tr>
+<tr><td>국내 증시(코스피·코스닥)</td><td>KRX</td><td class="ok">KRX Open API 승인됨 — 다음 날 아침 확정값 자동</td></tr>
+<tr><td>국고채 1~30년</td><td>금투협 최종호가</td><td class="ok">그대로가 정답(금투협이 기준) · ECOS 로 교차 확인</td></tr>
+<tr><td>미국채 · 금리 영향 추정</td><td>자체 계산</td><td class="ok">그대로 · FRED 키 받으면 출처 공식화</td></tr>
+<tr><td>브라질 국채·헤알</td><td>ANBIMA</td><td class="ok">그대로</td></tr>
+<tr><td>원자재(WTI·브렌트·두바이·금)</td><td>ICE 등</td><td class="new">두바이 → <b>오피넷</b> 일별 · 금 → <b>KRX 금시장</b> g당 값 추가 가능(신청 필요)</td></tr>
+<tr><td>수급(외국인·기관·개인)</td><td>증권사 자료</td><td class="no">KRX Open API 에 투자자별 없음 — 지금처럼</td></tr>
+<tr><td>일정·컨센서스</td><td>증권사 자료</td><td class="new">발표 뒤 <b>실제치</b>를 ECOS(산업생산·CPI·경상수지)로 다음 날 붙이기</td></tr>
+<tr><td>업종·종목</td><td>증권사 리포트</td><td class="new"><b>DART 공시</b>로 숫자 확인(수주·자사주·CB·유증)</td></tr>
+</table>
+
+<h2>2. 빠진 칸 — 붙이면 좋은 것 (센노트 결에 맞게)</h2>
+<div class="card"><b>① 국고채 절 아래 「금리 읽기」 3줄</b> — ECOS·금투협 값으로 계산만
+<div class="mono">▶ 장단기차 국고 10년−3년 +14.7bp (평평)
+▶ 크레딧 AA−국고3년 65.5bp · BBB−AA 584bp
+▶ 국고 3년 − 기준금리 3.25% = +43.5bp (추가 인상 반영)</div>
+지금 「국고 10년 영향 추정」 다음에 붙이면 흐름이 이어져요.</div>
+
+<div class="card"><b>② 「이번 주 일정」 결과 줄</b> — 발표 다음 날 아침 자동
+<div class="mono">· 11/30 한국 10월 산업생산 — 예상 YoY 14.1% → 실제 ○○% (ECOS)</div>
+컨센서스만 있고 결과가 빠지는 칸을 메워요.</div>
+
+<div class="card"><b>③ 「업종·종목」 공시 확인</b> — DART(이미 연결)
+<div class="mono">· 현대글로비스 — 3분기 운반선 매출 1조 3,659억원 … (신한) · 📋 11/28 단일판매·공급계약 공시 ○○억원</div>
+리포트 숫자 옆에 그 회사의 최근 공시 한 줄(있을 때만).</div>
+
+<div class="card"><b>④ 원자재 「원화 기준」 한 줄</b>
+<div class="mono">▶ 두바이 $90.79 × 1,337.9원 = 배럴당 약 12.1만원 (전일 대비 ○%)
+▶ KRX 금 g당 ○○원 vs 국제 금 환산 ○○원 → 괴리 ○%</div></div>
+
+<div class="card"><b>⑤ 표·그래프 HTML 에 그래프 두 개</b> — 숫자는 이미 있으니 모양만
+· 국고채 수익률 곡선(1~30년 · 어제 vs 오늘) · 크레딧 스프레드 20일 흐름</div>
+
+<h2>3. 상태</h2>
+<table>
+<tr><th>기관</th><th>상태</th><th>할 일</th></tr>
+<tr><td>금감원 OpenDART</td><td class="ok">연결됨</td><td>—</td></tr>
+<tr><td>한국은행 ECOS</td><td class="ok">연결됨</td><td>—</td></tr>
+<tr><td>KRX 지수·주식</td><td class="ok">승인됨</td><td>—</td></tr>
+<tr><td>KRX 채권·일반상품(금·석유)</td><td class="no">신청 전</td><td>KRX Open API 에서 서비스 이용 신청(1~2일)</td></tr>
+<tr><td>오피넷 · FRED</td><td class="no">키 없음</td><td>무료 키 신청(즉시)</td></tr>
+</table>
+
+<h2>4. 어떻게 붙이나</h2>
+<div class="card">센노트를 만드는 쪽(세은님 노트북 세션 · j시황봇)에 <b>숫자 칸만</b> 넘기는 방식이 깔끔해요.
+맥이 매일 아침 07:00 에 ①②③④ 값을 한 묶음(JSON·글)으로 만들어 두면, 센노트 작성 쪽이 가져다 붙이는 식.
+센노트 글·꼴·발송은 지금처럼 그쪽이 그대로 — 파라 세션은 숫자만.<br><br>
+<b>고를 것</b>: ①~⑤ 중 붙일 것 · KRX 채권·상품 신청 여부</div>
+
+<div class="sub">숫자는 11/30 각 기관 API·센노트 11/30 글에서 그대로 · 스프레드는 그 값으로 계산 · 투자 판단 자료 아님</div>
+</body></html>
