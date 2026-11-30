@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>금융 공공 API — 혹시 쓸 만한 것들</title>
+<style>
+body{font-family:-apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif;background:#0f1424;color:#e8ebf5;margin:0;padding:18px;line-height:1.65;font-size:16px}
+h1{font-size:21px;margin:4px 0}h2{font-size:17px;margin:24px 0 8px;color:#ffd36b}
+.sub{color:#9aa3c0;font-size:14px}.card{background:#182039;border-radius:14px;padding:14px 16px;margin:10px 0}
+.mono{font-family:ui-monospace,Menlo,monospace;background:#0b1020;border-radius:10px;padding:10px;white-space:pre-wrap;font-size:13px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #2a3150;padding:6px 4px;text-align:left;vertical-align:top}th{color:#9aa3c0;font-weight:600}
+b{color:#fff}
+</style></head><body>
+<h1>금융 공공 API — 혹시 쓸 만한 것들</h1>
+<div class="sub">내 거(트레이딩·공시 알림) 하다가 연결해 둔 API 들 보니까, 센노트에 참고될 만한 게 몇 개 있어서 정리해 봤어. 쓸지 말지는 전혀 부담 없이 🙂</div>
+
+<h2>연결해 둔 곳</h2>
+<table>
+<tr><th>곳</th><th>되는 것</th></tr>
+<tr><td><b>한국은행 ECOS</b></td><td>금리(콜·CD·국고·회사채 등급별) · 환율 · 물가 · 성장률 · 산업생산 같은 지표 실제치</td></tr>
+<tr><td><b>금감원 OpenDART</b></td><td>상장사 공시 — 수주·자사주·유증·CB 발행 · 분기 실적</td></tr>
+<tr><td><b>거래소 KRX</b></td><td>지수·종목 공식 종가(다음 날 아침 확정) · 채권·금시장·석유는 신청하면 열림</td></tr>
+</table>
+
+<h2>센노트 보다가 떠오른 것 (아이디어만)</h2>
+<div class="card"><b>① 금리 숫자로 한 줄 더 읽기</b><br>국고채 표 옆에 이런 계산 한 줄이 있으면 재밌겠다 싶었어.
+<div class="mono">국고 10년−3년 +14.7bp · 회사채 AA−국고3년 65.5bp · 국고3년−기준금리 +43.5bp</div></div>
+
+<div class="card"><b>② 일정 칸의 「결과」</b><br>산업생산·CPI 같은 건 ECOS 에 다음 날 실제치가 올라와서, 예상 옆에 결과를 붙일 수 있더라.</div>
+
+<div class="card"><b>③ 종목 옆 공시 한 줄</b><br>리포트에 나온 회사의 최근 공시(수주·자사주 등)를 DART 로 바로 찾을 수 있어.</div>
+
+<div class="card"><b>④ 원화로 본 원자재</b><br>두바이유×환율, 국내 금값 vs 국제 금값 차이 같은 것.</div>
+
+<div class="card"><b>⑤ 그래프 소재</b><br>국고채 수익률 곡선(어제 vs 오늘), 회사채 스프레드 흐름 같은 건 표·그래프 파일에 어울릴 것 같아.</div>
+
+<h2>필요하면</h2>
+<div class="card">혹시 써 보고 싶은 게 있으면 말만 해 — 매일 아침 숫자만 뽑아서 넘겨 줄 수 있어. 아니면 그냥 참고로 봐도 돼.</div>
+
+<div class="sub">숫자는 11/30 각 기관 API 값 예시 · 투자 판단 자료 아님</div>
+</body></html>
