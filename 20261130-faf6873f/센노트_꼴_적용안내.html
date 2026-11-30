@@ -1,0 +1,210 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>센노트 메시지 꼴 — 적용 안내</title>
+<style>
+body{font-family:-apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif;background:#0f1424;color:#e8ebf5;margin:0;padding:18px;line-height:1.65;font-size:16px}
+h1{font-size:22px;margin:4px 0}h2{font-size:18px;margin:26px 0 8px;color:#ffd36b;border-bottom:1px solid #2a3150;padding-bottom:4px}
+.sub{color:#9aa3c0;font-size:14px}.card{background:#182039;border-radius:14px;padding:14px 16px;margin:10px 0}
+pre{background:#0b1020;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all;font-size:12.5px;line-height:1.5;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #2a3150;padding:6px 4px;text-align:left;vertical-align:top}th{color:#9aa3c0}
+b{color:#fff}.ok{color:#6be3a4}.no{color:#ff8a8a}
+</style></head><body>
+<h1>센노트 메시지 꼴 — 적용 안내</h1>
+<div class="sub">숫자·내용은 그대로 두고 「보이는 꼴」만 바꾸는 안내야. 순서대로 따라 하면 돼 🙂</div>
+
+<h2>1. 한 번만 바꿀 것 — 보내는 방식</h2>
+<div class="card">텔레그램에 보낼 때 <b>parse_mode 를 HTML</b> 로 보내야 굵게·기울임·표가 살아나.
+<pre><code>import requests
+requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data={
+    "chat_id": CHAT_ID,
+    "text": 메시지,
+    "parse_mode": "HTML",
+    "disable_web_page_preview": "true",
+})</code></pre>
+<b>주의 세 글자</b> — 본문에 <code>&amp;</code> <code>&lt;</code> <code>&gt;</code> 가 그대로 있으면 전송이 실패해.
+<code>S&amp;P500</code> 은 <code>S&amp;amp;P500</code>, <code>KT&amp;G</code> 는 <code>KT&amp;amp;G</code> 처럼 바꿔서 넣기.
+<pre><code>import html
+글 = html.escape(글, quote=False)   # 숫자·이름 넣을 때 이걸 한 번 거치면 됨(태그는 거치지 말고)</code></pre>
+<b>길이</b> — 한 통 4,096자까지. 넘으면 절 경계에서 두 통으로.</div>
+
+<h2>2. 꼴 규칙 7개</h2>
+<table>
+<tr><th>#</th><th>규칙</th><th>예</th></tr>
+<tr><td>1</td><td>첫 줄 = 굵은 제목 + 이모지</td><td><code>&lt;b&gt;📊 11/30(월) 데일리 시황&lt;/b&gt;</code></td></tr>
+<tr><td>2</td><td>절 사이 가로줄 한 줄</td><td><code>━━━━━━━━━━━━━━</code></td></tr>
+<tr><td>3</td><td>절 제목 = 이모지 + 굵게, 기준일은 기울여 옆에</td><td><code>&lt;b&gt;🇺🇸 미국 증시&lt;/b&gt;  &lt;i&gt;11/27(금) 종가&lt;/i&gt;</code></td></tr>
+<tr><td>4</td><td>숫자 묶음은 <code>&lt;code&gt;</code> 표 — 고정폭이라 세로 줄이 맞음</td><td>아래 3절</td></tr>
+<tr><td>5</td><td>오름·내림은 🔺 🔻</td><td><code>🔺1.60%</code> <code>🔻0.36%</code></td></tr>
+<tr><td>6</td><td>출처·증권사 이름은 기울여 작게</td><td><code>&lt;i&gt;(SK)&lt;/i&gt;</code></td></tr>
+<tr><td>7</td><td>줄 사이 빈 줄 — 덩어리마다 한 칸</td><td>절 제목 다음, 카드 사이</td></tr>
+</table>
+
+<h2>3. 숫자 표 맞추는 법</h2>
+<div class="card">
+<pre><code>&lt;code&gt;S&amp;amp;P500    7,297.49  🔺1.60%
+나스닥    24,129.50  🔺2.31%
+VIX          23.81  🔻11.16%&lt;/code&gt;</code></pre>
+· 값은 <b>오른쪽 끝</b>을 맞추기(파이썬이면 <code>f"{이름:&lt;8}{값:&gt;10}"</code>)<br>
+· 한글은 영문보다 넓어서 한글 이름 줄은 공백을 한 칸 덜 넣으면 맞아 — 폰에서 한 번 보고 조정<br>
+· 한 줄 30자 안팎 — 넘으면 폰에서 줄이 넘어가 표가 깨짐<br>
+· 표 안에는 굵게·기울임이 안 들어감(넣으면 그대로 글자로 보임)</div>
+
+<h2>4. 클로드에 붙여 넣을 말 (그대로 복사)</h2>
+<div class="card">메시지를 클로드로 만들고 있으면 이 말을 지침에 넣으면 돼.
+<pre><code>텔레 메시지는 parse_mode HTML 로 쓴다. 숫자·문구·출처는 한 글자도 바꾸지 않고 꼴만:
+1) 첫 줄 &lt;b&gt;이모지 제목&lt;/b&gt;, 다음 줄 ━━━━━━━━━━━━━━
+2) 절 제목은 &lt;b&gt;이모지 이름&lt;/b&gt; + 두 칸 + &lt;i&gt;기준일&lt;/i&gt;
+3) 지수·금리·환율·원자재 같은 숫자 묶음은 &lt;code&gt; 표 — 이름 왼쪽, 값 오른쪽 정렬, 한 줄 30자 안
+4) 오름 🔺 내림 🔻 · bp 는 +/−
+5) 증권사·출처는 &lt;i&gt;(SK)&lt;/i&gt; 처럼 기울임
+6) 절 사이 ━ 줄, 덩어리 사이 빈 줄
+7) &amp; &lt; &gt; 는 &amp;amp; &amp;lt; &amp;gt; 로
+맨 끝 &lt;i&gt;출처 · 사내 참고용 · 대외 배포·인용 금지&lt;/i&gt;</code></pre></div>
+
+<h2>5. 완성 예 — 데일리 시황 (보낼 글 그대로)</h2>
+<pre><code>&lt;b&gt;📊 11/30(월) 데일리 시황&lt;/b&gt;
+━━━━━━━━━━━━━━
+
+&lt;b&gt;🎯 오늘의 핵심&lt;/b&gt;
+
+&lt;b&gt;① 개장 전 신호&lt;/b&gt;
+· 코스피200 야간선물  &lt;b&gt;+0.38%&lt;/b&gt;
+· MSCI 한국 ETF  &lt;b&gt;+5.16%&lt;/b&gt;
+· 과거 3년 같은 조건
+   → 평균 &lt;b&gt;+1.56%&lt;/b&gt; 출발 · 하락 출발 16%
+
+&lt;b&gt;② 주요 일정&lt;/b&gt;
+· 12/1  미 하원 수출통제 청문회
+· 12/3  미 상원 은행위 청문회
+   (젠슨 황 출석 예정)
+
+━━━━━━━━━━━━━━
+
+&lt;b&gt;🇺🇸 미국 증시&lt;/b&gt;  &lt;i&gt;11/27(금) 종가&lt;/i&gt;
+&lt;code&gt;S&amp;amp;P500    7,297.49  🔺1.60%
+나스닥    24,129.50  🔺2.31%
+다우      50,774.94  🔺1.18%
+반도체     9,186.71  🔺4.69%
+VIX          23.81  🔻11.16%&lt;/code&gt;
+
+&lt;b&gt;🌏 한국물 · 환율&lt;/b&gt;  &lt;i&gt;11/27(금)&lt;/i&gt;
+&lt;code&gt;EWY        $135.86  🔺5.16%
+원/달러   1,337.9원  🔻0.36%
+달러인덱스   104.04  🔺0.02%
+니케이    58,711.11  🔺2.11%&lt;/code&gt;
+
+&lt;b&gt;🇰🇷 국내 증시&lt;/b&gt;  &lt;i&gt;11/27(금) 마감&lt;/i&gt;
+&lt;code&gt;코스피   4,915.68  🔺4.34%
+코스닥     708.99  🔺8.13%&lt;/code&gt;
+
+━━━━━━━━━━━━━━
+
+&lt;b&gt;💵 국고채&lt;/b&gt;  &lt;i&gt;11/27 최종호가 · 금투협&lt;/i&gt;
+&lt;code&gt; 1년  3.677%  +1.6bp
+ 3년  3.685%  +6.3bp
+ 5년  3.734%  +4.7bp
+10년  3.832%  +4.2bp
+30년  3.900%  -2.7bp&lt;/code&gt;
+
+&lt;b&gt;🇺🇸 미국채&lt;/b&gt;  &lt;i&gt;11/27 마감&lt;/i&gt;
+&lt;code&gt; 2년  4.704%  +6.9bp
+10년  4.934%  +8.6bp
+30년  5.323%  +8.8bp&lt;/code&gt;
+▶ 국고 10년 영향 추정  &lt;b&gt;약 +3.8bp&lt;/b&gt;
+   (미국채 +8.6bp × 1년 평균 반응 0.44배)
+
+&lt;b&gt;🇧🇷 브라질&lt;/b&gt;  &lt;i&gt;11/27(금)&lt;/i&gt;
+&lt;code&gt;10년  14.370%  -60.2bp
+헤알/원  240.61원  🔺2.05%&lt;/code&gt;
+
+&lt;b&gt;🛢 원자재&lt;/b&gt;
+&lt;code&gt;WTI      $83.08  🔻0.72%
+브렌트   $95.44  🔻1.17%
+두바이   $90.79  🔻0.11%
+금    $3,639.6   🔺2.94%&lt;/code&gt;
+
+━━━━━━━━━━━━━━
+&lt;i&gt;출처: 금투협 · 한국은행 · 네이버증권 · Yahoo · Cboe · ICE · ANBIMA · KRX
+사내 참고용 · 대외 배포·인용 금지&lt;/i&gt;
+</code></pre>
+
+<h2>6. 완성 예 — 마켓 포인트</h2>
+<pre><code>&lt;b&gt;🧭 11/30(월) 마켓 포인트&lt;/b&gt;
+━━━━━━━━━━━━━━
+
+&lt;b&gt;💡 한 줄 요약&lt;/b&gt;
+AI·반도체 중심 미 증시 반등이
+국내로 이어질지가 핵심
+&lt;i&gt;변수: 수출통제 청문회(12/1·12/3) · 미 고용지표&lt;/i&gt;
+
+━━━━━━━━━━━━━━
+
+&lt;b&gt;🌙 밤사이&lt;/b&gt;
+
+📈 &lt;b&gt;미 증시 급반등&lt;/b&gt;
+AI·반도체 저가매수 · 메모리 공급 부족 기대
+→ S&amp;amp;P500 주간 &lt;b&gt;+5.6%&lt;/b&gt; (작년 4월 뒤 최대)
+
+⚠️ &lt;b&gt;엔비디아 동남아 출하 중단 보도&lt;/b&gt;
+그래도 반도체지수는 낙폭 회복
+
+📊 &lt;b&gt;금리 반등&lt;/b&gt;
+연준 12월 동결 기대 사실상 소멸
+
+🥇 &lt;b&gt;금·은·구리 반등&lt;/b&gt;
+급락 뒤 저가매수 · 광산주 강세
+
+━━━━━━━━━━━━━━
+
+&lt;b&gt;✅ 오늘 체크포인트&lt;/b&gt;
+
+&lt;b&gt;수급 (11/27)&lt;/b&gt;
+&lt;code&gt;        외국인    기관      개인
+코스피  +1.16조  +0.22조  -1.79조
+코스닥  +0.30조  +0.59조  -0.88조&lt;/code&gt;
+
+· 매물대: 5,000~6,000pt 에 41조 &lt;i&gt;(SK)&lt;/i&gt;
+· 낙폭과대주가 단기 반등 주도 &lt;i&gt;(하나)&lt;/i&gt;
+· 코스닥: 정책 기대 뒤에도 이어질지 &lt;i&gt;(SK)&lt;/i&gt;
+
+━━━━━━━━━━━━━━
+
+&lt;b&gt;📅 이번 주 일정&lt;/b&gt;
+· 11/30  한국 산업생산  &lt;i&gt;예상 14.1%&lt;/i&gt;
+· 11/30  중국 제조업 PMI  &lt;i&gt;예상 49.4&lt;/i&gt;
+· 11/30  댈러스연은 제조업  &lt;i&gt;예상 10.2&lt;/i&gt;
+· 이번 주  미 고용보고서  &lt;i&gt;예상 8.8만&lt;/i&gt;
+
+━━━━━━━━━━━━━━
+
+&lt;b&gt;🏭 업종·종목&lt;/b&gt;
+· &lt;b&gt;포스코&lt;/b&gt;  임금교섭 타결 · 기본급 +2.6%
+· &lt;b&gt;현대글로비스&lt;/b&gt;  운반선 매출 1.37조 &lt;b&gt;+38.5%&lt;/b&gt;
+· &lt;b&gt;삼양식품&lt;/b&gt;  미국법인 2,125억 &lt;b&gt;+36.6%&lt;/b&gt;
+· &lt;b&gt;KT&amp;amp;G&lt;/b&gt;  NGP 2,940억 &lt;b&gt;+5.3%&lt;/b&gt;
+· &lt;b&gt;PCB&lt;/b&gt;  주문 +56.1% · 공급 부족 1H27까지
+
+━━━━━━━━━━━━━━
+
+&lt;b&gt;❓ Q&amp;amp;A&lt;/b&gt;
+
+&lt;b&gt;Q. 간밤 미 증시는 왜 강했나?&lt;/b&gt;
+AI·반도체 저가매수 + 메모리 공급 부족 기대로
+위험선호 회복 &lt;i&gt;(미래에셋)&lt;/i&gt;
+
+&lt;b&gt;Q. 외국인 수급이 돌아섰나?&lt;/b&gt;
+전날 코스피 1.16조 순매수 · 지속은 미확인
+개인 매물대 부담 &lt;i&gt;(SK)&lt;/i&gt;
+
+&lt;i&gt;자료: 미래에셋 · 하나 · 유안타 · KB
+사내 참고용 · 대외 배포·인용 금지&lt;/i&gt;
+</code></pre>
+
+<h2>7. 바꾼 뒤 확인</h2>
+<div class="card">
+<span class="ok">✔</span> 숫자가 원래 글과 같은지(꼴만 바꿨는지)<br>
+<span class="ok">✔</span> 폰에서 표 줄이 맞는지 — 어긋나면 그 줄 공백만 조정<br>
+<span class="ok">✔</span> 전송 실패(400)면 대부분 &amp; &lt; &gt; 문제<br>
+<span class="no">✘</span> 표 안 굵게·이모지 남발은 피하기(정렬 깨짐)</div>
+<div class="sub">예시 숫자는 11/30 센노트 글 그대로 · 원래 시안에서 줄 수를 줄이려고 뺀 칸(국고 2·20년 등)은 그대로 두고 꼴만 적용해도 돼</div>
+</body></html>
