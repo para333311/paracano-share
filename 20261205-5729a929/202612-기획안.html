@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paracano 2.0 기획안</title><style>
+:root{color-scheme:light;--bg:#f9f9f7;--sf:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#898781;--hair:#e1e0d9;--ring:rgba(11,11,11,.10);--acc:#2a78d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:28px;margin:24px 0 6px}h2{font-size:21px;margin:34px 0 8px;padding-top:12px;border-top:1px solid var(--hair)}h3{font-size:17px;margin:22px 0 6px}
+p,li{color:var(--ink2)}strong{color:var(--ink)}code{font-size:.9em;background:#efeeea;padding:1px 4px;border-radius:4px}
+pre{background:var(--sf);border:1px solid var(--ring);border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:13px;line-height:1.45}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--sf);margin:8px 0;display:block;overflow-x:auto}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--hair);vertical-align:top;min-width:80px}th{color:var(--mute);font-size:12px}
+blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--acc);background:var(--sf);color:var(--ink2)}
+hr{border:0;border-top:1px solid var(--hair);margin:26px 0}
+.front{background:var(--sf);border:1px solid var(--ring);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2);white-space:pre-wrap;margin:8px 0 14px}
+.toc{background:var(--sf);border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:10px 0 20px}.toc a{display:block;color:var(--acc);text-decoration:none;margin:3px 0}
+.doc{margin-top:40px;padding-top:10px;border-top:3px solid var(--acc)}
+.top{position:fixed;right:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 12px;font-size:13px;text-decoration:none;opacity:.8}
+</style></head><body><main>
+<h1 id="top">월간 대청소 202612 기획안</h1>
+<p>1편 · 생성 2026-12-05</p>
+<div class="toc"><a href="#doc0">1. 20261205-월간대청소-202612 <span style="color:#898781">— 기획/20261205-월간대청소-202612.md</span></a></div>
+<section class="doc" id="doc0"><p style="color:#898781;font-size:13px;margin:0">기획/20261205-월간대청소-202612.md</p><div class="front">상태: 검토대기
+비용: 결정 1 클코 약 2~3시간 · 결정 2 클코 약 2시간 · 결정 3 클코 약 2시간 · 결정 4(보안2) 클코 2~3시간 · 돈 0 · 전부 깃으로 되돌릴 수 있음</div><h1>월간 대청소 202612 — 2.1 → 2.2 기획안</h1>
+<blockquote>
+<p>세 번째 월간 대청소(<code>docs/월간-대청소.md</code>)입니다. 시스템과 콘텐츠를 한 장에 합쳤습니다.
+조사 원문: <code>보고/대청소/202612-재료/1-자재.md</code> · <code>2-문서.md</code> · <code>3-런타임.md</code> · <code>4-역사.md</code> · <code>5-오답묶기.md</code>
+감사 원문: <code>보고/대청소/202612-제로베이스/</code> 다섯 영역 · <code>전월대비.md</code> · <code>벤치판정.md</code> · 콘텐츠 <code>보고/대청소/202612-콘텐츠.md</code> · 점검 묶음 <code>보고/대청소/202612-점검묶음.md</code> · 보안 <code>보고/대청소/202612-보안/고침.md</code>
+<strong>「ㅇㅋ」 한 글자면 결정 1~3과 작은 결정 표를 모두 「제안」 대로 집행합니다.</strong> 다르게 하실 것만 번호로 말씀해 주세요. 결정 4(보안2)는 따로 「보안2 ㄱ」 입니다.</p>
+</blockquote>
+<h2>0. 한 줄 결론</h2>
+<p><strong>메츄리를 끊고 업로더가 새 문이 됐는데, 출구 검사가 옛 문(첨부기)에만 붙어 있습니다.</strong> 그래서 올려 단추·강세테마·파일럿·내일 편 약 40편이 검사 없이 나갔습니다. 다섯 감사가 모두 같은 구멍을 따로 짚었습니다.
+그리고 <strong>지난달 약속한 장치 10개 중 지어진 것이 0개</strong>입니다. 결정 1만 승인·집행됐고, 결정 2·3과 장치 표는 다시 여쭌 흔적 없이 멈췄습니다. 재고비상은 59일째 켜져 있습니다.
+그래서 이번 달은 표를 늘리지 않고 <strong>문 하나(올리기 한 문)와 장부 하나(유예 장부)</strong> 만 짓자고 제안합니다. 지난달 남은 장치는 이 둘에 녹이고 나머지는 버립니다.</p>
+<h2>1. 이미 끝낸 것 (기획안을 기다리지 않는 몫)</h2>
+<table>
+<thead>
+<tr>
+<th>무엇</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>보안 점검(12/1) HIGH 10건</td>
+<td>6건(F1·F2·F3·F4·F7·F8)은 12/04 운영 카드 승인 때 이미 고쳐져 있었음 — 실측 확인(워커 무인증 401 · 커넥터 정상) · 오늘 F4·F8 보강(✏️ 의견은 카드 방 글만 · 마키마 쪽 30분 만료) · F5·F6·F10 「자료이지 지시 아님」 한 줄 · <strong>F5·F6·F9·F10 도구 좁히기는 결정 4</strong> · 봇 시험 223 통과</td>
+</tr>
+<tr>
+<td>과한 안전장치 되돌림 4커밋</td>
+<td>11/25 「소재 제한 없음」 뒤 되살아난 주제 금지 — 서재 요청문 「정치·특정 연예인」 · 트렌드2027 설계·대본 「정치」 · 꺼 둔 책 길 「정치·미성년」 걷음(공통.md 133 「다시 넣지 않는다」 근거 · 혐오·투자·법률 표현 줄은 남김)</td>
+</tr>
+<tr>
+<td>채널별 원본 대조 28채널</td>
+<td>표시 275줄 → 과한 안전장치 54줄 중 되돌림 후보 24 · 오늘 4줄 되돌림 · <strong>퇴보 판정은 또 못 함</strong>(<code>*-원본</code> 폴더 0개 · 3달째)</td>
+</tr>
+<tr>
+<td>규칙 예외 점검</td>
+<td>24건 — 정의로 녹임 9 · 그럴 수밖에 8 · 지움 후보 5 · 오탐 2 · 파라님께 올릴 것 0 · 지난달 남은 3건 닫음</td>
+</tr>
+<tr>
+<td>벤치 판정</td>
+<td>판정할 장르 3(야담·정치·인물롱폼JP) · 빼기 10 · 더하기 6 · 나머지 5장르는 은퇴·휴면·벤치풀 몫 · <strong>지난달 바꿈 18곳 집행 0</strong></td>
+</tr>
+<tr>
+<td>흡수 감사</td>
+<td>살아 있는 레인 미흡수·얼린 사본 0 · 로컬 엔진 3채널(명화관·야이노마 숏·하우)은 휴면 · <code>흡수표.py --dry</code> 는 디스크 대기로 17분 끊김</td>
+</tr>
+<tr>
+<td>텔레그램 방</td>
+<td>「방 미정」 58건(예약됨·저녁묶음 — 표에 종류만 없고 실제로는 영상방) · 30일 넘은 카드 정하실것 11 · apply-items 14</td>
+</tr>
+<tr>
+<td>학습 결정 밀림</td>
+<td>결정 대기 16 · 7일 넘은 것 3(셋 다 12/4 버튼으로 올라가 답 기다림 — 샌 것 아님) · 배움 대기 115장(30권)</td>
+</tr>
+<tr>
+<td>제로베이스 5영역</td>
+<td>🔴 25 → 26 · 전월 대비 <code>202612-제로베이스/전월대비.md</code></td>
+</tr>
+<tr>
+<td>백서 2026-11</td>
+<td>지난달 빠진 호를 이번에 냄 <code>백서/2026-11.html</code></td>
+</tr>
+</tbody>
+</table>
+<h2>2. 지금 실제 피해 — 상위</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>무엇</th>
+<th>숫자</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>업로더 직행 길이 출구 밖</strong> — 올려 단추·강세테마·파일럿 자동·내일</td>
+<td>약 40편(영역마다 38~42) · 지난달 0 · 사본 시험: 같은 제목·빈 설명·새벽 3시 공개도 통과</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>재고비상 59일째</strong></td>
+<td>비상 통과 113~117줄 · 노가리 대본 미달 8편 · 불어 채널에 한국어 설명 줄 8편 공개(아침 보고 세션이 잡음)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>검수 밖 87%</strong> — 화면을 기계도 사람도 안 봄</td>
+<td>출구 통과 193편 중 168편 검수 기록 없음(지난달 50%) · 30초 검은 화면도 통과</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>채점이 모델 따라 갈림</strong></td>
+<td>12/1 채점 모델 바꾼 뒤 노가리 0/4 합격(전 5/9) · 스페인어 사연 10편 채점 「건너뜀」 으로 공개</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>맥 장애급 15일 중 14일인데 텔레 0</strong></td>
+<td>맥 점검 모드 「주의만」 · 판정일 10/20 에서 46일</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>롱폼 노출 거의 없음</strong></td>
+<td>중앙 조회 ca 0.5 · 트렌드 19~24 · 서재 43 · 야이노마 86 · 노가리 104~198 · 사연극장 133 / 클릭률 재는 장치 없음</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>원본인용 소명 빠진 공개 26편</strong></td>
+<td>규칙(11/30) 전 편 + 야이노마 롱 12/1·3·5 표식 안 생김(원인 못 잼)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>공장 디스크 92%</strong> — 남은 32Gi(지난달 37)</td>
+<td>롱폼 +56G · 사연극장 엔진 <code>work/컬투 시험</code> 9.5→37.7G · <code>~/.volcano</code> 크롬 캐시 18G</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 산다 / 다시 짓는다 / 버린다 / 외장으로</h2>
+<table>
+<thead>
+<tr>
+<th>판정</th>
+<th>무엇</th>
+<th>까닭</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>산다</strong></td>
+<td>지휘자 · 레인진단 · 관리자 · 업로더 · 판독사슬 · 그림사슬 · 자원조율 · 벤치풀</td>
+<td>launchd 88 = manifest 88 · 가리키는 파일 결측 0</td>
+</tr>
+<tr>
+<td><strong>산다</strong></td>
+<td>은퇴 레인의 함수 묶음 — <code>야이노마-롱폼-한편.py</code>(9곳이 씀) · <code>하우2-한편.py</code>(과학3D 가 씀)</td>
+<td>지우면 살아 있는 레인이 깨짐</td>
+</tr>
+<tr>
+<td><strong>다시 짓는다</strong></td>
+<td><strong>출구를 업로더 <code>올리기()</code> 안으로</strong></td>
+<td>결정 1</td>
+</tr>
+<tr>
+<td><strong>다시 짓는다</strong></td>
+<td><strong>유예 장부</strong> — 재고비상·기록 모드·맥 점검 모드·경보 보류·큐 막힘</td>
+<td>결정 2</td>
+</tr>
+<tr>
+<td><strong>다시 짓는다</strong></td>
+<td>CLAUDE.md 116.9KB(지난달 4배) · 「자동으로 도는 것들」 표와 실물 불일치 30건 · 메츄리 낡은 서술(CLAUDE.md·로드맵·헌법·contracts 키)</td>
+<td>결정 3</td>
+</tr>
+<tr>
+<td><strong>다시 짓는다</strong></td>
+<td>헌법 2조 3·14·16항 — 지금 법과 반대(2회째)</td>
+<td>세션이 못 고침 → 7절</td>
+</tr>
+<tr>
+<td><strong>버린다</strong></td>
+<td>메츄리 잔재 — <code>hooks/metricool-write-gate.js</code>(미등록 · 일회 토큰 1,678개) · <code>tools/메츄리-관찰.mjs</code>·<code>메츄리-그림.py</code>·<code>메츄리해지-대조.py</code> · 시간마다 빈 결과로 커밋되는 <code>보고/메츄리예약.json</code>(해지 뒤 134번) · 관리자의 메츄리 로그인 점검</td>
+<td>12/8 Free 전환과 함께 · 보던 규칙·시험까지</td>
+</tr>
+<tr>
+<td><strong>버린다</strong></td>
+<td><code>tools/3D쇼츠/하우-선수플로.py</code> · <code>tools/경제세미나.py</code>+<code>_꺼둠</code> plist · <code>tools/코드에프.py</code>·<code>항공권_한곳.py</code> · <code>단톡분석/scripts_보조/큐형식이관_20260821.py</code> · <code>볼케이노/_도구/tts후보실측/</code> 9개 · launchd 유령 오버라이드 14</td>
+<td>참조 재확인 뒤</td>
+</tr>
+<tr>
+<td><strong>버린다</strong></td>
+<td><code>bot/install.mjs</code>(윈도 설치기 · 시험 13개) · manifest <code>win</code> 칸 · <code>tg-resume</code> 호출 없는 함수 8개</td>
+<td>3달째 이월 · 보던 시험까지</td>
+</tr>
+<tr>
+<td><strong>버린다</strong></td>
+<td><code>~/volcano-notify/.bak-*</code> 322개(396MB) 중 30일 지난 것 · 보존 규칙 7일로 박음</td>
+<td>보존 규칙이 없어 계속 늘어남</td>
+</tr>
+<tr>
+<td><strong>버린다</strong></td>
+<td>은퇴 야이노마 숏 편 <code>work/20 야이노마</code> 8.3G + 시안 3.1G · <code>인물형롱폼-스플래시시험</code> 3.9G</td>
+<td>은퇴·두 달째 그대로</td>
+</tr>
+<tr>
+<td><strong>외장으로</strong></td>
+<td>접은 jm 편 10.0G · 은퇴 하우 <code>3D쇼츠-영어</code> 14.3G</td>
+<td>공장 안에서 보관함으로</td>
+</tr>
+<tr>
+<td><strong>비움</strong></td>
+<td><code>~/.volcano</code> 크롬 프로필 캐시 18G — 창 닫혀 있을 때만 · 로그인 유지</td>
+<td>맥상태 공간청소에 한 줄</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 구조 원인 (오답노트 #774~#1211 · 458건)</h2>
+<table>
+<thead>
+<tr>
+<th>꼴</th>
+<th>건수</th>
+<th>막는 장치</th>
+<th>이번 처리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>같은 레인을 지휘자·순찰·재고현황이 다르게 셈</td>
+<td>36</td>
+<td>없음</td>
+<td>다음 달 — 셈 한 곳(기획 따로)</td>
+</tr>
+<tr>
+<td>그림 사슬에서 못 받음 · 한 레인이 몫을 다 씀</td>
+<td>34</td>
+<td>자원조율(12/4)</td>
+<td>지켜봄</td>
+</tr>
+<tr>
+<td>봇 배포가 낡은 시험에 막힘</td>
+<td>26 (지난달 20)</td>
+<td>없음</td>
+<td>작은 결정 5</td>
+</tr>
+<tr>
+<td>조용히 죽어 며칠 모름</td>
+<td>19</td>
+<td>순찰·재고 오래 빔</td>
+<td>결정 2(유예 장부)에 녹임</td>
+</tr>
+<tr>
+<td>채점 기준이 꼴과 안 맞음 · 미달 연쇄</td>
+<td>14</td>
+<td>일부</td>
+<td>작은 결정 3</td>
+</tr>
+</tbody>
+</table>
+<p>기계 커밋 57.7%(지난달 55.2% · 하루 195건). 맥박 하나가 전체의 23%(1,285커밋) — 지난달 처방 「맥박을 git 밖으로」 미집행 → 작은 결정 4.
+오답노트 「꼴」 칸 적힌 비율 61% → 32%, 번호 없는 항목 50 → 88, 결번 19.</p>
+<h2>5. 결정 4개</h2>
+<h3>결정 1 — 올리기 한 문 · 제안: 합니다</h3>
+<p>업로더 <code>올리기()</code> 맨 앞에서 출구 판정을 부르고(공개 창·같은 제목·빈 설명·언어 대조·화면 검은 비율 포함), 출구 통과 표시 없는 영상은 거절합니다. 「모든 올리는 길은 이 함수를 지난다」 를 시험 하나로 지킵니다. 첨부기 쪽 출구는 같은 날 걷습니다.
+- 클코 2~3시간 · 돈 0 · 위험: 강세테마(18:27 자동 공개)가 첫날 거절되면 그날 편이 늦음 → 거절은 결정방 한 통 + 올려 카드로 물러남(지금 실패 길 그대로).
+- 출구 없이 나간 약 40편은 뒤늦게 한 번 재고, 문제 편만 손봅니다.</p>
+<h3>결정 2 — 유예 장부 + 재고비상 · 제안: 기한 12/12</h3>
+<p>재고비상·명화관·애니 기록 모드·맥 점검 모드·경보 보류·큐 막힘을 한 장부에 기한·주인과 함께 둡니다. 기한이 지나면 아침 보고 맨 위에 단추 하나. 경보를 꼴째로 9999년까지 버리는 길은 막습니다.
+- 재고비상: <strong>12/12 에 끕니다.</strong> 그 사이 「비치명」 중 언어 불일치(외국어 채널)·검수 FAIL·채점 건너뜀은 지금부터 치명으로 올립니다.
+- 맥 점검 모드: 「정식」 으로 올리되, 장애급이 매일이라 <strong>하루 한 통 묶음</strong>으로만 보냅니다.
+- 클코 약 2시간 · 위험: 12/12 뒤 재고가 비는 날이 생길 수 있음(그날 레인진단이 받음).</p>
+<h3>결정 3 — 3절 「버린다·외장으로」 집행 + 문서 정리 · 제안: 합니다</h3>
+<p>참조를 다시 확인한 뒤 지우고 옮깁니다. CLAUDE.md 「자동으로 도는 것들」 표는 실물과 맞추고, 칸마다 긴 경위는 오답노트·기획 링크로 줄입니다(117KB → 목표 60KB 이하 · 규칙은 그대로 두고 경위만 옮김). 메츄리 낡은 서술을 걷습니다.
+- 클코 약 2시간 · 디스크 약 40G 확보 · 깃으로 되돌림(지운 미디어는 은퇴·시험 편만).</p>
+<h3>결정 4 — 보안2: 남의 글을 읽는 세션의 도구 좁히기 · 제안: 합니다(「보안2 ㄱ」)</h3>
+<p>카톡(재재봇·단톡분석)·카페(학습봇)·그림 판독(에지)처럼 남의 글을 읽는 세션이 지금 전 권한입니다. 도구를 읽기·그 폴더 쓰기로 좁히고 커밋은 봇이 합니다. 기획 <code>기획/20261204-보안-외부글-전권세션/1판.md</code> · 순서 F9 → F5 → F10 → F6 · 갈래마다 한 번 돌려 결과 대조 뒤 바꿈.
+- 클코 2~3시간 · 돈 0 · 위험: 세션이 몰래 하던 명령이 막혀 레인이 멈출 수 있음 → 갈래별 대조로 막음.</p>
+<h2>6. 작은 결정 (제안대로면 답 없이 ㅇㅋ)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>무엇</th>
+<th>제안</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>벤치 바꿈 — 빼기 10(야담 5 · 정치 5) · 더하기 6(소담등불·다정한 이야기·바람결 옛담서고·처마 끝 야담 · 팩트폭행·바른소리TV)</td>
+<td>승인하되 <strong>소재스냅숏 벤치를 공용 벤치풀로 옮기는 것을 먼저</strong>(지난달 18곳이 「장르표에서 지워도 표본에 남아」 집행 0) — 옮긴 뒤엔 지수가 매주 판정</td>
+</tr>
+<tr>
+<td>2</td>
+<td>원본 대조 남은 되돌림 후보 20줄</td>
+<td>살아 있는 레인 줄만 되돌림(노가리 장면 지시서 정치 · 메타관문 선정·잔혹 치명 → 경고) · 미성년 그리기 금지(brief_vox)는 아동 보호라 <strong>남김</strong> · 휴면 뇌전구 거름 3줄은 켤 때</td>
+</tr>
+<tr>
+<td>3</td>
+<td>채점 모델 바꾼 뒤 합격 갈림</td>
+<td>대체 채점이면 「보류」 · 바꿀 때 지난 합격 5편 재채점(2~3시간 · 결정 2 뒤)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>맥박 커밋(전체의 23%)</td>
+<td>맥박을 git 밖 상태 파일로(지난달 처방 미집행 · 1시간)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>낡은 시험이 봇 배포를 막음(26건)</td>
+<td>배포 막힘 시험은 「무엇을 지키나」 한 줄 없으면 걷음 — 걷을 목록을 리파인이 올림</td>
+</tr>
+<tr>
+<td>6</td>
+<td>밀리숏 소재장부 pl 한 번도 안 만들어짐</td>
+<td>성과장부가 요일 거르지 않고 소재찾기 주간을 매일 부르게(15분)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>롱·숏 한 기준 성과 판정(2달째) · 「종류」 칸 81줄 틀림</td>
+<td>종류를 길이(180초)로 채우고 기준을 채널·꼴별로(1~2시간)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>원본인용 소명 빠진 26편</td>
+<td>설명란 소급(약 1,300단위) · 표식 실패는 업로드 보류</td>
+</tr>
+<tr>
+<td>9</td>
+<td>걷은 주제 금지 되살아남</td>
+<td>요청문 주제 금지 줄 찾는 시험을 리파인 시험에 한 줄(1시간)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>원본 표본 0개(3달째)</td>
+<td>「퇴보 0」 대신 「판정 못 함」 으로 찍게 도구 고침 · 돈 안 드는 채널부터 재현은 다음 달</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>공통.md</code> 학습 줄 「롱폼 근거 없는 썰·사연 금지」(9/25 강의)</td>
+<td>사연극장 3채널과 부딪힘 → 지움</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 파라님 손이 필요한 것</h2>
+<ol>
+<li><strong>헌법 2조 3·14·16항 개정</strong> — 「즉시 텔레」 「통과 못 하면 안 만듦」 「이틀분·5채널·메츄리 예약」 이 지금 운영과 반대입니다(2회째). 세션이 헌법을 못 고칩니다. 개정문을 따로 올려도 될지 「헌법 ㄱ」 만 주세요.</li>
+<li><strong>엄마야담 옛 13편</strong> — 오늘 유튜브 API 로 다시 봐도 13편이 안 보입니다(지난달부터 2회째 여쭘). 내리신 거면 「내림」 한마디면 장부에서 뺍니다.</li>
+<li><strong>분석 범위 토큰</strong> — 롱폼 클릭률·평균 시청을 못 읽어 롱폼이 왜 안 뜨는지 못 잽니다. 승인 화면 한 번이면 됩니다(채널마다 PC방 승인 · 주소는 결정방으로 드림).</li>
+</ol>
+<h2>8. 판</h2>
+<p>승인 뒤 집행을 마치면 <strong>paracano 2.2</strong> 로 올리고 보고서 <code>보고/대청소/202612.md</code> · 백서 <code>백서/2026-12.html</code> 을 냅니다(지난달 2.2 는 집행 없이 멈춰 판은 아직 2.1).
+다음 대청소는 <strong>2027-01-02(토)</strong> 입니다.</p></section>
+<a class="top" href="#top">맨 위</a>
+</main></body></html>
