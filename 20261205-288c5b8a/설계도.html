@@ -60,10 +60,14 @@ details[open] .chev{transform:rotate(90deg)}
 #mine h3{margin:0 0 6px;font-size:16px}
 #mine .g{font-size:13px;color:var(--sub);margin:8px 0 2px}
 #mine .r{font-size:15px;margin:3px 0}#mine .r i{font-style:normal;color:var(--sub);font-size:12px;margin-left:4px}
+.mi input,#mine input{width:20px;height:20px;accent-color:#ffd166;flex:none;margin:0 2px 0 0;vertical-align:-3px}
+.mi.ck{display:none}body.all .mi.ck{display:flex;opacity:.4;text-decoration:line-through}
+#mine .r{display:block}#mine .r.ck{opacity:.4;text-decoration:line-through}
+.sh{margin-top:10px;background:none;border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:5px 10px;font-size:13px}
 </style></head><body><div class="wrap">
 
 <h1>🏭 영상 공장 설계도</h1>
-<div class="sub"><!--판-->4판 · 2026-12-05<!--/판--> · 위에서 아래로 흐름 · 공정을 누르면 세부 공정이 펼쳐짐</div>
+<div class="sub"><!--판-->5판 · 2026-12-05<!--/판--> · 위에서 아래로 흐름 · 공정을 누르면 세부 공정이 펼쳐짐</div>
 <div class="lg"><span>있음 = 장치 있음</span><span>일부</span><span>없음 = 비어 있음</span><span>🔷 관문</span><span>숫자 = 내 할 일·결정</span></div>
 <div class="sum"><div><b>13</b>공정</div><div><b>3</b>관문</div><div><b>7</b>장치 있음</div><div><b>6</b>일부·없음</div></div>
 <div id="mine"></div>
@@ -236,6 +240,7 @@ details[open] .chev{transform:rotate(90deg)}
 <li>시스템 공장 기획 1판(이 설계도가 상태가 스스로 바뀌는 계기판) · 12/13</li>
 </ol>
 <details class="st" style="margin-top:22px"><summary><span class="tt"><b>📜 고친 기록</b><i>판마다 무엇이 바뀌었나</i></span><span class="chev">›</span></summary><div class="body"><ol id="log" style="margin:0;padding-left:22px;font-size:16px">
+<li>5판 · 2026-12-05 — 내 몫을 체크리스트로 — 체크하면 사라짐 · 남은 개수 · 끝낸 것도 보기</li>
 <li>4판 · 2026-12-05 — 공정마다 「내 몫」 칸(할 일·결정·이슈) · 맨 위 모아 보기 · 색 줄임(강조 하나)</li>
 <li>3판 · 2026-12-05 — 글자 크게(모든 글자 1.25배)</li>
 <li>2판 · 2026-12-05 — 판 번호·고친 기록 칸 넣음(버전 관리 시작)</li>
@@ -244,7 +249,35 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="ft">청사진 docs/청사진.md 의 확대판 · 기획/20261205-영상공정도/</div>
 </div>
 <script>
-(function(){var g={'할 일':[],'결정':[],'이슈':[]};document.querySelectorAll('details.st').forEach(function(d){var n=d.querySelector('.n'),t=d.querySelector('.tt b');if(!n)return;d.querySelectorAll('.mi').forEach(function(m){g[m.dataset.k].push('<div class="r">'+m.childNodes[1].textContent+'<i>공정 '+n.textContent+' '+t.textContent+'</i></div>')})});
-var h='<h3>📌 지금 내 몫 모아 보기</h3>';['할 일','결정','이슈'].forEach(function(k){if(g[k].length)h+='<div class="g">'+k+' '+g[k].length+'</div>'+g[k].join('')});document.getElementById('mine').innerHTML=h})();
+var KEY='설계도_체크';
+function done(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function save(o){localStorage.setItem(KEY,JSON.stringify(o))}
+function txt(m){return m.dataset.k+'|'+m.lastChild.textContent.trim()}
+function build(){
+ var D=done(),showAll=document.body.classList.contains('all'),g={'할 일':[],'결정':[],'이슈':[]},left=0;
+ document.querySelectorAll('details.st').forEach(function(d){
+  var n=d.querySelector('.n'),t=d.querySelector('.tt b'),c=0;if(!n)return;
+  d.querySelectorAll('.mi').forEach(function(m){
+   var k=txt(m),ck=!!D[k];m.classList.toggle('ck',ck);
+   var box=m.querySelector('input');box.checked=ck;
+   if(!ck&&m.dataset.k!=='이슈')c++;
+   if(!ck||showAll)g[m.dataset.k].push('<label class="r'+(ck?' ck':'')+'"><input type="checkbox" data-key="'+k.replace(/"/g,'&quot;')+'"'+(ck?' checked':'')+'> '+m.lastChild.textContent+'<i>공정 '+n.textContent+' '+t.textContent+'</i></label>');
+  });
+  var b=d.querySelector('.cnt');if(b){b.textContent=c;b.style.display=c?'':'none'}
+  left+=c;
+ });
+ var h='<h3>📌 지금 내 몫 — 남은 '+left+'</h3>';
+ ['할 일','결정','이슈'].forEach(function(k){if(g[k].length)h+='<div class="g">'+k+'</div>'+g[k].join('')});
+ if(!left&&!g['이슈'].length)h+='<div class="r">다 했습니다 👏</div>';
+ h+='<button class="sh" onclick="document.body.classList.toggle(\'all\');build()">'+(showAll?'끝낸 것 숨기기':'끝낸 것도 보기')+'</button>';
+ var M=document.getElementById('mine');M.innerHTML=h;
+ M.querySelectorAll('input').forEach(function(i){i.onchange=function(){tick(i.dataset.key,i.checked)}});
+}
+function tick(k,v){var D=done();if(v)D[k]=Date.now();else delete D[k];save(D);setTimeout(build,v?350:0)}
+document.querySelectorAll('.mi').forEach(function(m){
+ var i=document.createElement('input');i.type='checkbox';m.insertBefore(i,m.firstChild);
+ i.onchange=function(){tick(txt(m),i.checked)};
+});
+build();
 function tg(o){document.querySelectorAll('details.st').forEach(d=>d.open=!!o)}</script>
 </body></html>
