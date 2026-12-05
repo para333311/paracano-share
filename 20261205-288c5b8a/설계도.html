@@ -96,7 +96,7 @@ details.ch summary{padding:10px 12px;gap:8px}
 .unk{color:#5d6b85}
 </style></head><body><div class="wrap">
 <h1>🧭 채널 기획 설계도</h1>
-<div class="sub"><!--판-->16판 · 2026-12-05<!--/판--> · 이 채널, 론칭할 준비가 됐나? · 위에서 아래로 정하고 🚀 론칭에서 끝 · 단계를 누르면 세부</div>
+<div class="sub"><!--판-->17판 · 2026-12-05<!--/판--> · 이 채널, 론칭할 준비가 됐나? · 위에서 아래로 정하고 🚀 론칭에서 끝 · 단계를 누르면 세부</div>
 <div class="tabs"><button id="tb-ch" onclick="탭('ch')">📺 채널</button><button id="tb-plan" onclick="탭('plan')">🧭 기획 단계</button></div>
 <div id="tab-ch" class="cb"><div id="cbsum" class="sum"></div><h2>포지션 지도 <small>가로 언어 · 세로 장르 · 빗금 = 빈자리</small></h2><div class="mlg"><span class="chip on">론칭</span><span class="chip pre">론칭 전</span><span>옆으로 밀면 언어 더</span></div><div class="map" id="cbmap"></div><h2>채널 목록 <small>장르 순 · 누르면 전부</small></h2><div id="cblist"></div></div>
 <div id="tab-plan" hidden>
@@ -136,6 +136,7 @@ details.ch summary{padding:10px 12px;gap:8px}
 <details class="st" data-n="밖"><summary><span class="n">·</span><span class="tt"><b>그 밖 손 일</b><i>캘린더에 있지만 기획 단계는 아님</i></span><span class="chev">›</span></summary><div class="body"><div class="me"></div></div></details>
 </div>
 <details class="st" style="margin-top:22px"><summary><span class="tt"><b>📜 고친 기록</b><i>판마다 무엇이 바뀌었나</i></span><span class="chev">›</span></summary><div class="body"><ol id="log" style="margin:0;padding-left:22px;font-size:16px">
+<li>17판 · 2026-12-05 — 채널 목록 — 「최근 10편 중앙 n회」·개편 D+n 늘 보임(7일 넘으면 판정 가능)</li>
 <li>16판 · 2026-12-05 — 채널 목록 — 론칭 먼저·급한 순 · 론칭 전은 파란 점선</li>
 <li>15판 · 2026-12-05 — 채널 목록 — 급한 채널 먼저(장르 묶음째)</li>
 <li>14판 · 2026-12-05 — 채널 상세 — 최근 개편 D+n</li>
@@ -210,14 +211,14 @@ function 탭(t){['ch','plan'].forEach(function(x){document.getElementById('tab-'
  function 칸(k,v){return '<dt>'+k+'</dt><dd>'+(v===''||v==null||(v.length===0)?'<span class="unk">모름</span>':v)+'</dd>'}
  function 롱숏(c){var a=[];if(c.조회롱!=null)a.push('<b><small>롱</small> '+수(c.조회롱)+'</b>');if(c.조회숏!=null)a.push('<b><small>숏</small> '+수(c.조회숏)+'</b>');return a.length?a.join(''):'<b>'+수(c.조회7)+'</b>'}
  function 급(c){if(c._급)return c._급;var 점=0,왜=[];
-  if(c.상태==='론칭'&&!c.재고밖&&c.재고===0){점+=40;왜.push('재고 0')}
+  if(c.상태==='론칭'&&!c.재고밖&&c.재고===0){점+=40}
   if(c.개편){점+=30;왜.push('개편 중')}
-  if(c.개편일&&!c.개편){var n=Math.floor((Date.now()-new Date(c.개편일+'T00:00:00+09:00'))/864e5);if(n>=7){점+=20;왜.push('개편 D+'+n)}}
-  if(c.상태==='론칭'&&c.최근중앙!=null&&c.최근중앙<100){점+=10;왜.push('최근 편 '+c.최근중앙)}
+  if(c.개편일&&!c.개편&&c.상태==='론칭'){var n=Math.floor((Date.now()-new Date(c.개편일+'T00:00:00+09:00'))/864e5);if(n>=7){점+=20;왜.push('개편 D+'+n+' · 판정 가능')}else 왜.push('~개편 D+'+n)}
+  if(c.상태==='론칭'&&c.최근중앙!=null&&c.최근중앙<100){점+=10;왜.push('최근 10편 중앙 '+c.최근중앙+'회')}
   return c._급={점:점,왜:왜}}
  function 줄(c){var 재=c.재고밖?'<span class="st2">당일</span>':(c.재고==null?'':'<span class="st2'+(c.재고===0&&c.상태==='론칭'?' zero':'')+'">재고 '+c.재고+'</span>');
   var 상=(c.상태==='론칭'?'론칭':c.상태==='쉼'?'쉼':'론칭 전 · '+c.단계)+(c.개편?' · 🔧 개편 '+c.단계:'');
-  var s='<details class="ch'+(c.상태==='론칭'?'':' prech')+'" data-c="'+c.코드+'"><summary><span class="cn"><b>'+esc(c.이름)+'</b><i>'+언(c.언어)+' · '+c.형태+'<span class="st2'+(c.상태==='론칭'?'':' pre')+'">'+상+'</span>'+재+(급(c).왜.length?'<span class="st2 hot">'+급(c).왜.join(' · ')+'</span>':'')+'</i></span><span class="cv">'+롱숏(c)+(B.기간일||7)+'일 조회</span><span class="chev">›</span></summary><dl class="kv">';
+  var s='<details class="ch'+(c.상태==='론칭'?'':' prech')+'" data-c="'+c.코드+'"><summary><span class="cn"><b>'+esc(c.이름)+'</b><i>'+언(c.언어)+' · '+c.형태+'<span class="st2'+(c.상태==='론칭'?'':' pre')+'">'+상+'</span>'+재+급(c).왜.map(function(w){return w.charAt(0)==='~'?'<span class="st2">'+w.slice(1)+'</span>':'<span class="st2 hot">'+w+'</span>'}).join('')+'</i></span><span class="cv">'+롱숏(c)+(B.기간일||7)+'일 조회</span><span class="chev">›</span></summary><dl class="kv">';
   s+=칸('코드',c.코드)+칸('유튜브 이름',c.유튜브이름?esc(c.유튜브이름):(c.이름?esc(c.이름):''))+칸('언어',언(c.언어))+칸('장르',c.장르)+칸('형태',c.형태)+칸('시장',c.시장);
   s+=칸('상태',상+' — '+esc(c.단계왜||''))+(c.개편일?칸('최근 개편',(function(){var d=new Date(c.개편일+'T00:00:00+09:00'),n=Math.floor((Date.now()-d)/864e5);return (d.getMonth()+1)+'/'+d.getDate()+' (D+'+n+') — '+esc(c.개편무엇||'')})()):'')+칸((B.기간일||7)+'일 조회',((c.조회롱!=null?'롱 '+수(c.조회롱):'')+(c.조회롱!=null&&c.조회숏!=null?' · ':'')+(c.조회숏!=null?'숏 '+수(c.조회숏):''))||수(c.조회7))+칸('구독자',수(c.구독))+칸('최근 편 중앙',c.최근중앙==null?'':수(c.최근중앙)+' (최근 10편)');
   s+=칸('공개된 편',c.공개편==null?'':c.공개편+'편 (9/21 뒤)')+칸('재고',c.재고밖?esc(c.재고밖):(c.재고==null?'':c.재고+'편 (예약 · 안 나감)'))+칸('다음 공개',c.다음?다음(c.다음):(c.재고밖||c.재고==null?'':'예약 없음'));
