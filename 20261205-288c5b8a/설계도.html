@@ -88,7 +88,7 @@ details.ch summary{padding:10px 12px;gap:8px}
 .cn{flex:1;min-width:0}.cn b{display:block;font-size:17.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cn i{font-style:normal;font-size:13.5px;color:var(--sub)}
 .cv{flex:none;text-align:right;font-size:13px;color:var(--sub);line-height:1.3}
-.cv b{display:block;font-size:17px;color:var(--tx)}
+.cv b{display:block;font-size:17px;color:var(--tx)}.cv b small{font-size:12px;color:var(--sub);font-weight:400;margin-right:3px}
 .st2{font-size:12px;border-radius:6px;padding:0 6px;border:1px solid var(--line);margin-left:4px;color:var(--sub);white-space:nowrap}
 .st2.pre{border-style:dashed}.st2.zero{color:var(--hl);border-color:var(--hl)}
 .kv{display:grid;grid-template-columns:96px 1fr;gap:5px 10px;font-size:15px;padding:0 12px 12px}
@@ -96,7 +96,7 @@ details.ch summary{padding:10px 12px;gap:8px}
 .unk{color:#5d6b85}
 </style></head><body><div class="wrap">
 <h1>🧭 채널 기획 설계도</h1>
-<div class="sub"><!--판-->12판 · 2026-12-05<!--/판--> · 이 채널, 론칭할 준비가 됐나? · 위에서 아래로 정하고 🚀 론칭에서 끝 · 단계를 누르면 세부</div>
+<div class="sub"><!--판-->13판 · 2026-12-05<!--/판--> · 이 채널, 론칭할 준비가 됐나? · 위에서 아래로 정하고 🚀 론칭에서 끝 · 단계를 누르면 세부</div>
 <div class="tabs"><button id="tb-ch" onclick="탭('ch')">📺 채널</button><button id="tb-plan" onclick="탭('plan')">🧭 기획 단계</button></div>
 <div id="tab-ch" class="cb"><div id="cbsum" class="sum"></div><h2>포지션 지도 <small>가로 언어 · 세로 장르 · 빗금 = 빈자리</small></h2><div class="mlg"><span class="chip on">론칭</span><span class="chip pre">론칭 전</span><span>옆으로 밀면 언어 더</span></div><div class="map" id="cbmap"></div><h2>채널 목록 <small>장르 순 · 누르면 전부</small></h2><div id="cblist"></div></div>
 <div id="tab-plan" hidden>
@@ -136,6 +136,7 @@ details.ch summary{padding:10px 12px;gap:8px}
 <details class="st" data-n="밖"><summary><span class="n">·</span><span class="tt"><b>그 밖 손 일</b><i>캘린더에 있지만 기획 단계는 아님</i></span><span class="chev">›</span></summary><div class="body"><div class="me"></div></div></details>
 </div>
 <details class="st" style="margin-top:22px"><summary><span class="tt"><b>📜 고친 기록</b><i>판마다 무엇이 바뀌었나</i></span><span class="chev">›</span></summary><div class="body"><ol id="log" style="margin:0;padding-left:22px;font-size:16px">
+<li>13판 · 2026-12-05 — 채널 목록 — 조회 롱·숏 나눠 보임</li>
 <li>12판 · 2026-12-05 — 채널 탭 — 개편 중 🔧 표시(いま 롱 K해설)</li>
 <li>11판 · 2026-12-05 — 채널 탭 — 포지션 지도·채널 목록(장르순)·누르면 채널 전부</li>
 <li>10판 · 2026-12-05 — 5 정본 · 레인화 — 승인 뒤는 세션 몫(파라님 손은 4 승인까지) · 내 몫에 [채널기획 1~8]</li>
@@ -204,11 +205,12 @@ function 탭(t){['ch','plan'].forEach(function(x){document.getElementById('tab-'
  function 몫들(c){var a=[];Object.keys(NM.공정||{}).forEach(function(n){(NM.공정[n]||[]).forEach(function(x){if(c.낱말.some(function(w){return w&&x.글.indexOf(w)>=0}))a.push(x)})});return a}
  function 다음(w){if(!w)return '';var m=w.match(/\d{4}-(\d\d)-(\d\d)T(\d\d:\d\d)/);return m?(+m[1])+'/'+(+m[2])+' '+m[3]+' KST':w}
  function 칸(k,v){return '<dt>'+k+'</dt><dd>'+(v===''||v==null||(v.length===0)?'<span class="unk">모름</span>':v)+'</dd>'}
+ function 롱숏(c){var a=[];if(c.조회롱!=null)a.push('<b><small>롱</small> '+수(c.조회롱)+'</b>');if(c.조회숏!=null)a.push('<b><small>숏</small> '+수(c.조회숏)+'</b>');return a.length?a.join(''):'<b>'+수(c.조회7)+'</b>'}
  function 줄(c){var 재=c.재고밖?'<span class="st2">당일</span>':(c.재고==null?'':'<span class="st2'+(c.재고===0&&c.상태==='론칭'?' zero':'')+'">재고 '+c.재고+'</span>');
   var 상=(c.상태==='론칭'?'론칭':c.상태==='쉼'?'쉼':'론칭 전 · '+c.단계)+(c.개편?' · 🔧 개편 '+c.단계:'');
-  var s='<details class="ch"><summary><span class="cn"><b>'+esc(c.이름)+'</b><i>'+언(c.언어)+' · '+c.형태+'<span class="st2'+(c.상태==='론칭'?'':' pre')+'">'+상+'</span>'+재+'</i></span><span class="cv"><b>'+수(c.조회7)+'</b>'+(B.기간일||7)+'일 조회</span><span class="chev">›</span></summary><dl class="kv">';
+  var s='<details class="ch"><summary><span class="cn"><b>'+esc(c.이름)+'</b><i>'+언(c.언어)+' · '+c.형태+'<span class="st2'+(c.상태==='론칭'?'':' pre')+'">'+상+'</span>'+재+'</i></span><span class="cv">'+롱숏(c)+(B.기간일||7)+'일 조회</span><span class="chev">›</span></summary><dl class="kv">';
   s+=칸('코드',c.코드)+칸('유튜브 이름',c.유튜브이름?esc(c.유튜브이름):(c.이름?esc(c.이름):''))+칸('언어',언(c.언어))+칸('장르',c.장르)+칸('형태',c.형태)+칸('시장',c.시장);
-  s+=칸('상태',상+' — '+esc(c.단계왜||''))+칸((B.기간일||7)+'일 조회',수(c.조회7))+칸('구독자',수(c.구독))+칸('최근 편 중앙',c.최근중앙==null?'':수(c.최근중앙)+' (최근 10편)');
+  s+=칸('상태',상+' — '+esc(c.단계왜||''))+칸((B.기간일||7)+'일 조회',((c.조회롱!=null?'롱 '+수(c.조회롱):'')+(c.조회롱!=null&&c.조회숏!=null?' · ':'')+(c.조회숏!=null?'숏 '+수(c.조회숏):''))||수(c.조회7))+칸('구독자',수(c.구독))+칸('최근 편 중앙',c.최근중앙==null?'':수(c.최근중앙)+' (최근 10편)');
   s+=칸('공개된 편',c.공개편==null?'':c.공개편+'편 (9/21 뒤)')+칸('재고',c.재고밖?esc(c.재고밖):(c.재고==null?'':c.재고+'편 (예약 · 안 나감)'))+칸('다음 공개',c.다음?다음(c.다음):(c.재고밖||c.재고==null?'':'예약 없음'));
   s+=칸('공개 칸',c.공개칸===M?'':esc(c.공개칸)+(c.하루?' · 하루 '+c.하루:''))+칸('레인',(c.레인||[]).map(esc).join('<br>'))+칸('벤치 채널',(c.벤치||[]).map(esc).join(' · '))+칸('소싱처 풀',c.소싱처?c.소싱처+'곳':'');
   var a=몫들(c);s+='</dl>'+(a.length?'<div class="me" style="margin:0 12px;padding-bottom:12px"><div class="mh">내 몫(캘린더)</div>'+a.map(function(x){return 줄몫(x)}).join('')+'</div>':'')+'</details>';return s}
