@@ -51,7 +51,7 @@ details[open] .chev{transform:rotate(90deg)}
 </style></head><body><div class="wrap">
 
 <h1>🏭 영상 공장 설계도</h1>
-<div class="sub">1판 · 2026-12-05 · 위에서 아래로 흐름 · 공정을 누르면 세부 공정이 펼쳐짐</div>
+<div class="sub"><!--판-->2판 · 2026-12-05<!--/판--> · 위에서 아래로 흐름 · 공정을 누르면 세부 공정이 펼쳐짐</div>
 <div class="lg"><span>🟢 장치 있음</span><span>🟡 일부</span><span>🔴 없음</span><span>🔷 관문</span></div>
 <div class="sum"><div><b>13</b>공정</div><div><b>3</b>관문</div><div><b style="color:var(--ok)">7</b>🟢</div><div><b style="color:var(--part)">6</b>🟡🔴</div></div>
 <div class="tools"><button onclick="tg(1)">모두 펼치기</button><button onclick="tg(0)">모두 접기</button></div>
@@ -222,6 +222,10 @@ details[open] .chev{transform:rotate(90deg)}
 <li>12 되먹임 고리 · 12/12</li>
 <li>시스템 공장 기획 1판(이 설계도가 스스로 🟢🟡🔴 바뀌는 계기판) · 12/13</li>
 </ol>
+<details class="st" style="margin-top:22px"><summary><span class="tt"><b>📜 고친 기록</b><i>판마다 무엇이 바뀌었나</i></span><span class="chev">›</span></summary><div class="body"><ol id="log" style="margin:0;padding-left:20px;font-size:13px">
+<li>2판 · 2026-12-05 — 판 번호·고친 기록 칸 넣음(버전 관리 시작)</li>
+<li>1판 · 2026-12-05 — 첫 판(공정 0~12 · 관문 3 · 채울 칸)</li>
+</ol></div></details>
 <div class="ft">청사진 docs/청사진.md 의 확대판 · 기획/20261205-영상공정도/</div>
 </div>
 <script>function tg(o){document.querySelectorAll('details.st').forEach(d=>d.open=!!o)}</script>
