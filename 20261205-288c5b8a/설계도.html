@@ -53,8 +53,9 @@ details[open] .chev{transform:rotate(90deg)}
 .me{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .mh{font-size:13px;font-weight:700;color:var(--hl);margin-bottom:6px}
 .mi{font-size:15px;margin:5px 0;display:flex;gap:8px;align-items:baseline}
-.mi span{flex:none;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px}
-.mi[data-k="할 일"] span,.mi[data-k="결정"] span{color:var(--hl);border-color:var(--hl)}
+.mi span.tx{border:0;padding:0;font-size:inherit;color:inherit;flex:1}
+.mi>span:first-of-type{flex:none;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.mi[data-k="할 일"]>span:first-of-type,.mi[data-k="결정"]>span:first-of-type{color:var(--hl);border-color:var(--hl)}
 .none{font-size:14px;color:var(--sub)}
 #mine{background:var(--card);border-radius:14px;padding:12px 14px;margin:12px 0}
 #mine h3{margin:0 0 6px;font-size:16px}
@@ -64,10 +65,12 @@ details[open] .chev{transform:rotate(90deg)}
 .mi.ck{display:none}body.all .mi.ck{display:flex;opacity:.4;text-decoration:line-through}
 #mine .r{display:block}#mine .r.ck{opacity:.4;text-decoration:line-through}
 .sh{margin-top:10px;background:none;border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:5px 10px;font-size:13px}
+.go{margin-left:8px;background:none;border:1px solid var(--hl);color:var(--hl);border-radius:8px;padding:2px 9px;font-size:13px;white-space:nowrap;vertical-align:2px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#ffd166;color:#111;padding:9px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 </style></head><body><div class="wrap">
 
 <h1>🏭 영상 공장 설계도</h1>
-<div class="sub"><!--판-->5판 · 2026-12-05<!--/판--> · 위에서 아래로 흐름 · 공정을 누르면 세부 공정이 펼쳐짐</div>
+<div class="sub"><!--판-->6판 · 2026-12-05<!--/판--> · 위에서 아래로 흐름 · 공정을 누르면 세부 공정이 펼쳐짐</div>
 <div class="lg"><span>있음 = 장치 있음</span><span>일부</span><span>없음 = 비어 있음</span><span>🔷 관문</span><span>숫자 = 내 할 일·결정</span></div>
 <div class="sum"><div><b>13</b>공정</div><div><b>3</b>관문</div><div><b>7</b>장치 있음</div><div><b>6</b>일부·없음</div></div>
 <div id="mine"></div>
@@ -91,7 +94,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp no"><b>빈자리 점수</b><div>그 언어에서 수요 큼 × 공급 적음 · 칸이 아니라 칸 위의 점수 · 지금은 서재 <code>벤치.py</code> · <code>빈집.py</code> 안에만</div></div>
 </div>
 <div class="gap"><b>채울 칸</b> · 채널마다 칸 꼬리표 · 빈자리 점수 공용 하나</div>
-<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span>국내·수출·수입·중계 칸 나눔이 맞나 (12/7)</div><div class="mi" data-k="이슈"><span>이슈</span>빈자리 점수가 공용으로 없음 — 레인마다 따로</div></div></div></details>
+<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span><span class="tx">국내·수출·수입·중계 칸 나눔이 맞나 (12/7)</span></div><div class="mi" data-k="이슈"><span>이슈</span><span class="tx">빈자리 점수가 공용으로 없음 — 레인마다 따로</span></div></div></div></details>
 <div class="ar">▼</div>
 
 <details class="st ok"><summary><span class="n">1</span><span class="tt"><b>채널 · 칸</b><i>누구에게 · 롱이냐 숏이냐</i></span><span class="cnt">3</span><span class="dot">있음</span><span class="chev">›</span></summary><div class="body">
@@ -101,7 +104,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp ok"><b>롱 / 숏 칸</b><div>롱숏롱숏 편성 · 파일럿 장르표</div></div>
 <div class="sp ok"><b>공개 시각</b><div>현지 18~19시 · <code>공개시각.py</code></div></div>
 <div class="sp ok"><b>하루 편수 · 재고</b><div>지휘자 레인표 · 재고셈</div></div>
-</div><div class="me"><div class="mh">내 몫</div><div class="mi" data-k="할 일"><span>할 일</span>PC방 — 태국어 채널 만들기 · K-Délire 초대 (12/6)</div><div class="mi" data-k="할 일"><span>할 일</span>파일럿5 채널·토큰 (12/8)</div><div class="mi" data-k="결정"><span>결정</span>K예능 첫 편(es·fr) 보고 승인</div><div class="mi" data-k="이슈"><span>이슈</span>토큰 없는 채널은 만들어 쌓기만</div></div></div></details>
+</div><div class="me"><div class="mh">내 몫</div><div class="mi" data-k="할 일"><span>할 일</span><span class="tx">PC방 — 태국어 채널 만들기 · K-Délire 초대 (12/6)</span></div><div class="mi" data-k="할 일"><span>할 일</span><span class="tx">파일럿5 채널·토큰 (12/8)</span></div><div class="mi" data-k="결정"><span>결정</span><span class="tx">K예능 첫 편(es·fr) 보고 승인</span></div><div class="mi" data-k="이슈"><span>이슈</span><span class="tx">토큰 없는 채널은 만들어 쌓기만</span></div></div></div></details>
 <div class="ar">▼</div>
 
 <details class="st part"><summary><span class="n">2</span><span class="tt"><b>소재 찾기</b><i>요즘 무엇이 터지나 (수요 먼저)</i></span><span class="cnt">1</span><span class="dot">일부</span><span class="chev">›</span></summary><div class="body">
@@ -113,7 +116,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp no"><b>책 소재 수요 역추적</b><div>터진 영상 → 그 소재의 한국어 책 · 장치 없음(밀리 1판 제안만)</div></div>
 </div>
 <div class="gap"><b>채울 칸</b> · 책 소재도 「수요 먼저」 길로</div>
-<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span>책 소재를 「수요 먼저」 길로 할지 (밀리 1판)</div><div class="mi" data-k="이슈"><span>이슈</span>밀리 책 채널 — 책 먼저 고르다 실패</div></div></div></details>
+<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span><span class="tx">책 소재를 「수요 먼저」 길로 할지 (밀리 1판)</span></div><div class="mi" data-k="이슈"><span>이슈</span><span class="tx">밀리 책 채널 — 책 먼저 고르다 실패</span></div></div></div></details>
 <div class="ar">▼</div>
 
 <details class="st part"><summary><span class="n">3</span><span class="tt"><b>채울 마음</b><i>시청자가 무엇을 얻나</i></span><span class="cnt">1</span><span class="dot">일부</span><span class="chev">›</span></summary><div class="body">
@@ -125,7 +128,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp no"><b>마음별 성과 비교</b><div>칸이 없어서 못 함</div></div>
 </div>
 <div class="gap"><b>채울 칸</b> · 편 장부에 마음 칸 → 12번 되먹임과 잇기</div>
-<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span>마음 칸 설계안 (12/9)</div><div class="mi" data-k="이슈"><span>이슈</span>마음별 성과를 못 봄</div></div></div></details>
+<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span><span class="tx">마음 칸 설계안 (12/9)</span></div><div class="mi" data-k="이슈"><span>이슈</span><span class="tx">마음별 성과를 못 봄</span></div></div></div></details>
 <div class="ar">▼</div>
 <div class="gate">🔷 <b>소재 중복 관문</b> · 30일 겹침 · <code>소재중복_확인</code></div>
 <div class="ar">▼</div>
@@ -140,7 +143,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp ok"><b>기사</b><div>기사길(네이버 검색 API)</div></div>
 <div class="sp ok"><b>영상</b><div>클립찾기 · yt-dlp 자막</div></div>
 <div class="sp ok"><b>사연 · 블로그</b><div>공급처 · 내일 블로그</div></div>
-</div><div class="me"><div class="mh">내 몫</div><div class="mi" data-k="할 일"><span>할 일</span>정보나루 열쇠 신청 (책 대출 순위)</div></div></div></details>
+</div><div class="me"><div class="mh">내 몫</div><div class="mi" data-k="할 일"><span>할 일</span><span class="tx">정보나루 열쇠 신청 (책 대출 순위)</span></div></div></div></details>
 <div class="ar">▼</div>
 
 <details class="st part"><summary><span class="n">5</span><span class="tt"><b>프리셋 (형식)</b><i>소재+마음에 맞는 꼴 고르기</i></span><span class="cnt">4</span><span class="dot">일부</span><span class="chev">›</span></summary><div class="body">
@@ -151,7 +154,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp ok"><b>규격 잠금</b><div>재현 → 정본 → 진화 (헌법 2조 12항)</div></div>
 </div>
 <div class="gap"><b>채울 칸</b> · 지도 완성 + 우리 성과 덧붙이기</div>
-<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span>파일럿1 해치웠나 7일 (12/9)</div><div class="mi" data-k="결정"><span>결정</span>파일럿2 깔끔맨 (12/10)</div><div class="mi" data-k="결정"><span>결정</span>파일럿3 인물형 (12/14)</div><div class="mi" data-k="결정"><span>결정</span>파일럿4 썰라면 (12/17)</div><div class="mi" data-k="이슈"><span>이슈</span>프리셋 지도 만드는 중</div></div></div></details>
+<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span><span class="tx">파일럿1 해치웠나 7일 (12/9)</span></div><div class="mi" data-k="결정"><span>결정</span><span class="tx">파일럿2 깔끔맨 (12/10)</span></div><div class="mi" data-k="결정"><span>결정</span><span class="tx">파일럿3 인물형 (12/14)</span></div><div class="mi" data-k="결정"><span>결정</span><span class="tx">파일럿4 썰라면 (12/17)</span></div><div class="mi" data-k="이슈"><span>이슈</span><span class="tx">프리셋 지도 만드는 중</span></div></div></div></details>
 <div class="ar">▼</div>
 
 <!-- ③ 제작 -->
@@ -181,7 +184,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp gate"><b>AI 어색함 검수</b><div><code>AI영상검수.py</code></div></div>
 </div>
 <div class="gap"><b>채울 칸</b> · 인포그래픽 공용 부품</div>
-<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span>버텍스 크레딧 12/14 끝 — 이어 쓸지 (12/13)</div></div></div></details>
+<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span><span class="tx">버텍스 크레딧 12/14 끝 — 이어 쓸지 (12/13)</span></div></div></div></details>
 <div class="ar">▼</div>
 
 <details class="st ok"><summary><span class="n">9</span><span class="tt"><b>편집 · 굽기</b></span><span class="dot">있음</span><span class="chev">›</span></summary><div class="body">
@@ -204,7 +207,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp ok"><b>태그</b><div>태그 정본 · 빈 태그 금지</div></div>
 <div class="sp ok"><b>설명</b><div>인용 소명 · 출처</div></div>
 <div class="sp ok"><b>다국어</b><div>롱만 12언어 · <code>다국어.py</code></div></div>
-</div><div class="me"><div class="mh">내 몫</div><div class="mi" data-k="할 일"><span>할 일</span>롱 썸네일 3안 고르기 (올 때마다)</div></div></div></details>
+</div><div class="me"><div class="mh">내 몫</div><div class="mi" data-k="할 일"><span>할 일</span><span class="tx">롱 썸네일 3안 고르기 (올 때마다)</span></div></div></div></details>
 <div class="ar">▼</div>
 
 <details class="st ok"><summary><span class="n">11</span><span class="tt"><b>업로드</b></span><span class="cnt">1</span><span class="dot">있음</span><span class="chev">›</span></summary><div class="body">
@@ -212,7 +215,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp ok"><b>업로더</b><div><code>유튜브-업로더.py</code> · 비공개+예약</div></div>
 <div class="sp ok"><b>현지 18~19시 공개</b></div>
 <div class="sp ok"><b>텔레 완성본</b></div>
-</div><div class="me"><div class="mh">내 몫</div><div class="mi" data-k="할 일"><span>할 일</span>유튜브 쿼터 증설 답장 확인 (12/9)</div></div></div></details>
+</div><div class="me"><div class="mh">내 몫</div><div class="mi" data-k="할 일"><span>할 일</span><span class="tx">유튜브 쿼터 증설 답장 확인 (12/9)</span></div></div></div></details>
 <div class="ar">▼</div>
 
 <!-- ⑤ 되먹임 -->
@@ -226,7 +229,7 @@ details[open] .chev{transform:rotate(90deg)}
 <div class="sp no"><b>마음 점수</b><div>3번 마음 칸이 없어서 못 함</div></div>
 </div>
 <div class="gap"><b>채울 칸</b> · 성과가 2·3·5번 점수를 고치는 고리</div>
-<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span>조용한 심리학 벤치 시제품 판정 (12/9)</div><div class="mi" data-k="결정"><span>결정</span>레딧 검색 충전할지 (12/16)</div></div></div></details>
+<div class="me"><div class="mh">내 몫</div><div class="mi" data-k="결정"><span>결정</span><span class="tx">조용한 심리학 벤치 시제품 판정 (12/9)</span></div><div class="mi" data-k="결정"><span>결정</span><span class="tx">레딧 검색 충전할지 (12/16)</span></div></div></div></details>
 <div class="loop">↺ 12번 성과 → 2번 소재 · 3번 마음 · 5번 프리셋 점수를 고친다 — 잘하는 건 남고 못하는 건 쉼·퇴출</div>
 
 <div class="ph">빈 칸 — 채울 순서 <small>캘린더 [공정도 n]</small></div>
@@ -240,6 +243,7 @@ details[open] .chev{transform:rotate(90deg)}
 <li>시스템 공장 기획 1판(이 설계도가 상태가 스스로 바뀌는 계기판) · 12/13</li>
 </ol>
 <details class="st" style="margin-top:22px"><summary><span class="tt"><b>📜 고친 기록</b><i>판마다 무엇이 바뀌었나</i></span><span class="chev">›</span></summary><div class="body"><ol id="log" style="margin:0;padding-left:22px;font-size:16px">
+<li>6판 · 2026-12-05 — 할 일·결정마다 「▶ 하자」 — 누르면 할 말이 복사되고 🌋 paracano 창이 열림</li>
 <li>5판 · 2026-12-05 — 내 몫을 체크리스트로 — 체크하면 사라짐 · 남은 개수 · 끝낸 것도 보기</li>
 <li>4판 · 2026-12-05 — 공정마다 「내 몫」 칸(할 일·결정·이슈) · 맨 위 모아 보기 · 색 줄임(강조 하나)</li>
 <li>3판 · 2026-12-05 — 글자 크게(모든 글자 1.25배)</li>
@@ -250,9 +254,15 @@ details[open] .chev{transform:rotate(90deg)}
 </div>
 <script>
 var KEY='설계도_체크';
+var 창='https://claude.ai/code/session_01EUxjVDmFjTFB6C85inzQhS';  // 🌋 paracano 창(바뀌면 이 한 줄)
+function 보내(t){var m='설계도에서: '+t+' — 지금 하자';
+ var go=function(){toast('복사됨 — 창에 붙여넣고 보내기');setTimeout(function(){location.href=창},700)};
+ if(navigator.clipboard)navigator.clipboard.writeText(m).then(go,go);else go();}
+function toast(x){var d=document.getElementById('toast');d.textContent=x;d.style.opacity=1;setTimeout(function(){d.style.opacity=0},1800)}
 function done(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
 function save(o){localStorage.setItem(KEY,JSON.stringify(o))}
-function txt(m){return m.dataset.k+'|'+m.lastChild.textContent.trim()}
+function T(m){return m.querySelector('.tx').textContent}
+function txt(m){return m.dataset.k+'|'+T(m).trim()}
 function build(){
  var D=done(),showAll=document.body.classList.contains('all'),g={'할 일':[],'결정':[],'이슈':[]},left=0;
  document.querySelectorAll('details.st').forEach(function(d){
@@ -261,7 +271,7 @@ function build(){
    var k=txt(m),ck=!!D[k];m.classList.toggle('ck',ck);
    var box=m.querySelector('input');box.checked=ck;
    if(!ck&&m.dataset.k!=='이슈')c++;
-   if(!ck||showAll)g[m.dataset.k].push('<label class="r'+(ck?' ck':'')+'"><input type="checkbox" data-key="'+k.replace(/"/g,'&quot;')+'"'+(ck?' checked':'')+'> '+m.lastChild.textContent+'<i>공정 '+n.textContent+' '+t.textContent+'</i></label>');
+   if(!ck||showAll)g[m.dataset.k].push('<label class="r'+(ck?' ck':'')+'"><input type="checkbox" data-key="'+k.replace(/"/g,'&quot;')+'"'+(ck?' checked':'')+'> '+T(m)+'<i>공정 '+n.textContent+' '+t.textContent+'</i>'+(m.dataset.k!=='이슈'?'<button class="go" data-t="'+T(m).replace(/"/g,'&quot;')+'">▶ 하자</button>':'')+'</label>');
   });
   var b=d.querySelector('.cnt');if(b){b.textContent=c;b.style.display=c?'':'none'}
   left+=c;
@@ -272,12 +282,14 @@ function build(){
  h+='<button class="sh" onclick="document.body.classList.toggle(\'all\');build()">'+(showAll?'끝낸 것 숨기기':'끝낸 것도 보기')+'</button>';
  var M=document.getElementById('mine');M.innerHTML=h;
  M.querySelectorAll('input').forEach(function(i){i.onchange=function(){tick(i.dataset.key,i.checked)}});
+ M.querySelectorAll('.go').forEach(function(b){b.onclick=function(e){e.preventDefault();보내(b.dataset.t)}});
 }
 function tick(k,v){var D=done();if(v)D[k]=Date.now();else delete D[k];save(D);setTimeout(build,v?350:0)}
 document.querySelectorAll('.mi').forEach(function(m){
  var i=document.createElement('input');i.type='checkbox';m.insertBefore(i,m.firstChild);
  i.onchange=function(){tick(txt(m),i.checked)};
+ if(m.dataset.k!=='이슈'){var g=document.createElement('button');g.className='go';g.textContent='▶ 하자';g.onclick=function(){보내(m.querySelector('.tx').textContent)};m.appendChild(g)}
 });
 build();
 function tg(o){document.querySelectorAll('details.st').forEach(d=>d.open=!!o)}</script>
-</body></html>
+<div id="toast"></div></body></html>
