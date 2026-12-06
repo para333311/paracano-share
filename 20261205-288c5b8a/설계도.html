@@ -122,7 +122,7 @@ details.cmpd{margin-top:6px}details.cmpd summary{padding:4px 0;font-size:14px;co
 .tbl td.w{color:var(--hl)}
 </style></head><body><div class="wrap">
 <h1>🧭 채널 설계도</h1>
-<div class="sub"><!--판-->v2.8 · 2026-12-06<!--/판--> · 소재에서 론칭까지 · 영상 = 부품 9개 · 부품마다 원산지</div>
+<div class="sub"><!--판-->v2.9 · 2026-12-07<!--/판--> · 소재에서 론칭까지 · 영상 = 부품 9개 · 부품마다 원산지</div>
 <h2 style="font-size:16px;color:var(--hl);margin:16px 0 4px">한눈 분포도 <small style="color:var(--sub);font-weight:400;font-size:13px">기본 가로 시장 · 세로 장르 · 축 바꾸기 · 누르면 채널</small></h2>
 <div id="axis"></div><div class="dist" id="dist"></div><div class="dlg" id="dlg"></div><div class="obs" id="distobs"></div>
 <div class="tabs"><button id="tb-ch" onclick="탭('ch')">📺 채널</button><button id="tb-plan" onclick="탭('plan')">🧭 공정</button><button id="tb-book" onclick="탭('book')">📚 책</button><button id="tb-cmp" onclick="탭('cmp')">📊 부품 비교</button></div>
@@ -140,6 +140,7 @@ details.cmpd{margin-top:6px}details.cmpd summary{padding:4px 0;font-size:14px;co
 <h2>채널마다 원리 <small>다른 소재에 쓰려면 바꿀 칸</small></h2><div class="obs"><div class="cr"><b>퇴근길 노가리</b> — 그날 터진 뉴스 × 대담 생성기(노트북LM) × 실사 클립<div class="o">바꿀 칸: 소재 갈래(트렌드 갈래 이름) · 노트북LM 요청문 · 무대 틀(NV_판)</div></div><div class="cr"><b>야이노마</b> — 남의 발언 클립이 증거, 대담이 해석 — 클립 먼저 대본 나중<div class="o">바꿀 칸: 소재 사다리(메인뉴스 장부) · 논조 관문 · 클립 공급처 표(실영상.json)</div></div><div class="cr"><b>사연극장</b> — 남의 사연 = 줄거리, 팩 엔진 = 공정, 악역이 후킹<div class="o">바꿀 칸: 글 출처(컬투소재 8곳) · 화풍 표 · 포장 제목 틀</div></div><div class="cr"><b>조용한 심리학</b> — 벤치에서 터진 제목 꼴 × 해외에서 검증된 소재 × 웹툰<div class="o">바꿀 칸: 벤치 채널 풀 · 제목 꼴 · 그림체</div></div><div class="cr"><b>트렌드 2027</b> — 대형 브랜드 몰락의 「진짜 이유」 호기심 + 기사 근거 + 보도 화면<div class="o">바꿀 칸: 소재길 스위치(업종/책) · 요청문 p_*.txt · 꼬리표</div></div><div class="cr"><b>오늘의 강세테마</b> — 매일 공짜로 오는 브리핑 + 공식 시세 = 날마다 새 시황 숏<div class="o">바꿀 칸: 브리핑 출처 · 시세 원천 · 화면 틀</div></div><div class="cr"><b>내일같은날</b> — 남이 쓴 글 = 완성 대본, 우리는 낭독 + 화면만<div class="o">바꿀 칸: 글 출처(블로그 주소) · 목소리</div></div><div class="cr"><b>영어하는 고냥이</b> — 원어 장면 + 반복 듣기 틀 = 학습 쇼츠<div class="o">바꿀 칸: 설명 언어(--대상) · 장면 검색어</div></div><div class="cr"><b>Chisme Animado</b> — en 레인을 설명 언어만 바꿔 복제<div class="o">바꿀 칸: 설명 언어 하나</div></div><div class="cr"><b>Spilled Tea Toons</b> — 사연극장 엔진 그대로, 언어·화풍·대사극만 갈아끼움<div class="o">바꿀 칸: 언어 덧댐 파일 · 화풍 · 공급처</div></div><div class="cr"><b>いま、この人</b> — 지금 화제 인물 × 「당신이 몰랐던 N가지」 꼴<div class="o">바꿀 칸: 소재 갈래(트렌드 인물 → K해설로 개편 중)</div></div><div class="cr"><b>K-Délire</b> — 같은 예능 원본을 자막 언어만 바꿔 수출<div class="o">바꿀 칸: 자막·해설 언어 칸(채널표) 하나</div></div></div>
 </div>
 <details class="st" style="margin-top:22px"><summary><span class="tt"><b>📜 고친 기록</b><i>판마다 무엇이 바뀌었나</i></span><span class="chev">›</span></summary><div class="body"><ol id="log" style="margin:0;padding-left:22px;font-size:16px">
+<li>v2.9 · 2026-12-07 — --help</li>
 <li>v2.8 · 2026-12-06 — 분포도 색 — 롱 금·숏 청록·롱숏 보라(채도 낮춤) · 강조 노랑 부드럽게 · 눈 부담 줄임</li>
 <li>v2.7 · 2026-12-05 — 채널 카드 최근 편 중앙 — 롱·숏 따로</li>
 <li>v2.6 · 2026-12-05 — 예능픽 터짐 되먹임</li>
