@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>채널 설계도</title>
 <style>
-:root{--bg:#0f1420;--card:#1a2233;--line:#2c3850;--tx:#e8ecf4;--sub:#9aa6bd;--ok:#5d6b85;--part:#8a97b0;--no:#e8ecf4;--gate:#5d6b85;--hl:#ffd166}
+:root{--bg:#0f1420;--card:#1a2233;--line:#2c3850;--tx:#e8ecf4;--sub:#9aa6bd;--ok:#5d6b85;--part:#8a97b0;--no:#e8ecf4;--gate:#5d6b85;--hl:#d9bd7f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:18.8px;line-height:1.5}
 .wrap{max-width:520px;margin:0 auto;padding:18px 14px 60px}
@@ -62,7 +62,7 @@ details[open] .chev{transform:rotate(90deg)}
 #mine .g{font-size:13px;color:var(--sub);margin:8px 0 2px}
 #mine .r{font-size:15px;margin:3px 0}#mine .r i{font-style:normal;color:var(--sub);font-size:12px;margin-left:4px}
 .go{margin-left:8px;background:none;border:1px solid var(--hl);color:var(--hl);border-radius:8px;padding:2px 9px;font-size:13px;white-space:nowrap;vertical-align:2px}
-#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#ffd166;color:#111;padding:9px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#d9bd7f;color:#111;padding:9px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .launch{border-left-color:var(--hl)!important}
 #mine .mi{margin:6px 0}
 #mine .mi i{font-style:normal;color:var(--sub);font-size:12px;margin-left:6px}
@@ -122,7 +122,7 @@ details.cmpd{margin-top:6px}details.cmpd summary{padding:4px 0;font-size:14px;co
 .tbl td.w{color:var(--hl)}
 </style></head><body><div class="wrap">
 <h1>🧭 채널 설계도</h1>
-<div class="sub"><!--판-->v2.7 · 2026-12-05<!--/판--> · 소재에서 론칭까지 · 영상 = 부품 9개 · 부품마다 원산지</div>
+<div class="sub"><!--판-->v2.8 · 2026-12-06<!--/판--> · 소재에서 론칭까지 · 영상 = 부품 9개 · 부품마다 원산지</div>
 <h2 style="font-size:16px;color:var(--hl);margin:16px 0 4px">한눈 분포도 <small style="color:var(--sub);font-weight:400;font-size:13px">기본 가로 시장 · 세로 장르 · 축 바꾸기 · 누르면 채널</small></h2>
 <div id="axis"></div><div class="dist" id="dist"></div><div class="dlg" id="dlg"></div><div class="obs" id="distobs"></div>
 <div class="tabs"><button id="tb-ch" onclick="탭('ch')">📺 채널</button><button id="tb-plan" onclick="탭('plan')">🧭 공정</button><button id="tb-book" onclick="탭('book')">📚 책</button><button id="tb-cmp" onclick="탭('cmp')">📊 부품 비교</button></div>
@@ -140,6 +140,7 @@ details.cmpd{margin-top:6px}details.cmpd summary{padding:4px 0;font-size:14px;co
 <h2>채널마다 원리 <small>다른 소재에 쓰려면 바꿀 칸</small></h2><div class="obs"><div class="cr"><b>퇴근길 노가리</b> — 그날 터진 뉴스 × 대담 생성기(노트북LM) × 실사 클립<div class="o">바꿀 칸: 소재 갈래(트렌드 갈래 이름) · 노트북LM 요청문 · 무대 틀(NV_판)</div></div><div class="cr"><b>야이노마</b> — 남의 발언 클립이 증거, 대담이 해석 — 클립 먼저 대본 나중<div class="o">바꿀 칸: 소재 사다리(메인뉴스 장부) · 논조 관문 · 클립 공급처 표(실영상.json)</div></div><div class="cr"><b>사연극장</b> — 남의 사연 = 줄거리, 팩 엔진 = 공정, 악역이 후킹<div class="o">바꿀 칸: 글 출처(컬투소재 8곳) · 화풍 표 · 포장 제목 틀</div></div><div class="cr"><b>조용한 심리학</b> — 벤치에서 터진 제목 꼴 × 해외에서 검증된 소재 × 웹툰<div class="o">바꿀 칸: 벤치 채널 풀 · 제목 꼴 · 그림체</div></div><div class="cr"><b>트렌드 2027</b> — 대형 브랜드 몰락의 「진짜 이유」 호기심 + 기사 근거 + 보도 화면<div class="o">바꿀 칸: 소재길 스위치(업종/책) · 요청문 p_*.txt · 꼬리표</div></div><div class="cr"><b>오늘의 강세테마</b> — 매일 공짜로 오는 브리핑 + 공식 시세 = 날마다 새 시황 숏<div class="o">바꿀 칸: 브리핑 출처 · 시세 원천 · 화면 틀</div></div><div class="cr"><b>내일같은날</b> — 남이 쓴 글 = 완성 대본, 우리는 낭독 + 화면만<div class="o">바꿀 칸: 글 출처(블로그 주소) · 목소리</div></div><div class="cr"><b>영어하는 고냥이</b> — 원어 장면 + 반복 듣기 틀 = 학습 쇼츠<div class="o">바꿀 칸: 설명 언어(--대상) · 장면 검색어</div></div><div class="cr"><b>Chisme Animado</b> — en 레인을 설명 언어만 바꿔 복제<div class="o">바꿀 칸: 설명 언어 하나</div></div><div class="cr"><b>Spilled Tea Toons</b> — 사연극장 엔진 그대로, 언어·화풍·대사극만 갈아끼움<div class="o">바꿀 칸: 언어 덧댐 파일 · 화풍 · 공급처</div></div><div class="cr"><b>いま、この人</b> — 지금 화제 인물 × 「당신이 몰랐던 N가지」 꼴<div class="o">바꿀 칸: 소재 갈래(트렌드 인물 → K해설로 개편 중)</div></div><div class="cr"><b>K-Délire</b> — 같은 예능 원본을 자막 언어만 바꿔 수출<div class="o">바꿀 칸: 자막·해설 언어 칸(채널표) 하나</div></div></div>
 </div>
 <details class="st" style="margin-top:22px"><summary><span class="tt"><b>📜 고친 기록</b><i>판마다 무엇이 바뀌었나</i></span><span class="chev">›</span></summary><div class="body"><ol id="log" style="margin:0;padding-left:22px;font-size:16px">
+<li>v2.8 · 2026-12-06 — 분포도 색 — 롱 금·숏 청록·롱숏 보라(채도 낮춤) · 강조 노랑 부드럽게 · 눈 부담 줄임</li>
 <li>v2.7 · 2026-12-05 — 채널 카드 최근 편 중앙 — 롱·숏 따로</li>
 <li>v2.6 · 2026-12-05 — 예능픽 터짐 되먹임</li>
 <li>v2.5 · 2026-12-05 — 📚 책 탭 — 책 기반 영상 공정 0~6(책 후보·채널 기획 카드·밀리 있나·듣기·시제품·채택·레인)</li>
@@ -229,25 +230,25 @@ function 분포(B,산){분B=B;분산=산;
  열=열.filter(function(x){return x!=='모름'||장.some(function(g){return (칸[x+'|'+g]||[]).length})});
  var W=500,LW=74,CW=(W-LW)/열.length,per=Math.max(1,Math.floor(CW/62)),PW=CW/per,RH=60,y=30,s='',rows=[];
  장.forEach(function(g){var n=0;열.forEach(function(x){n=Math.max(n,((칸[x+'|'+g]||[]).length))});var h=Math.max(1,Math.ceil(n/per))*RH;rows.push([g,y,h]);y+=h});
- 열.forEach(function(x,i){s+='<text x="'+(LW+CW*i+CW/2)+'" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd166">'+esc(x)+'</text>'});
+ 열.forEach(function(x,i){s+='<text x="'+(LW+CW*i+CW/2)+'" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#d9bd7f">'+esc(x)+'</text>'});
  rows.forEach(function(r){var g=r[0],ry=r[1],rh=r[2];
   s+='<line x1="0" x2="'+W+'" y1="'+ry+'" y2="'+ry+'" stroke="#2c3850"/><text x="4" y="'+(ry+rh/2+5)+'" font-size="13" fill="#e8ecf4">'+esc(g)+'</text>';
   열.forEach(function(x,i){var a=칸[x+'|'+g]||[],cx0=LW+CW*i;
    if(!a.length)s+='<rect x="'+(cx0+3)+'" y="'+(ry+3)+'" width="'+(CW-6)+'" height="'+(rh-6)+'" rx="8" fill="url(#hatch)"/>';
    a.sort(function(p,q){return (q.조회30||0)-(p.조회30||0)}).forEach(function(c,j){var cx=cx0+PW*(j%per)+PW/2,cy=ry+RH*Math.floor(j/per)+22,
-    v=c.조회30,r=v?7+15*Math.sqrt(v/mx):6,on=c.상태==='론칭',f=on?'#ffd166':'none',st=on?'#ffd166':'#9aa6bd',da=(on&&v)?'':' stroke-dasharray="3 2"',sh,q=r*1.2;
+    v=c.조회30,r=v?7+15*Math.sqrt(v/mx):6,on=c.상태==='론칭',색={'숏':'#7fbfb0','롱숏':'#a99fd6'}[c.형태]||'#e3c27a',f=on?색:'none',st=색,da=(on&&v)?'':' stroke-dasharray="3 2"',sh,q=r*1.2;
     if(c.형태==='숏')sh='<polygon points="'+cx+','+(cy-q)+' '+(cx+q)+','+(cy+r*0.8)+' '+(cx-q)+','+(cy+r*0.8)+'"';
     else if(c.형태==='롱숏')sh='<polygon points="'+cx+','+(cy-q)+' '+(cx+q)+','+cy+' '+cx+','+(cy+q)+' '+(cx-q)+','+cy+'"';
     else sh='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"';
     var 글=(c.짧은||c.이름),자=0,폭=0;while(자<글.length){폭+=글.charCodeAt(자)<256?7:12.5;if(폭>PW-2)break;자++}
-    s+='<g data-c="'+c.코드+'" style="cursor:pointer">'+sh+' fill="'+f+'" fill-opacity="'+(on?0.85:0)+'" stroke="'+st+'" stroke-width="1.5"'+da+'/>'+
+    s+='<g data-c="'+c.코드+'" style="cursor:pointer">'+sh+' fill="'+f+'" fill-opacity="'+(on?0.7:0)+'" stroke="'+st+'" stroke-opacity="'+(on?1:0.75)+'" stroke-width="1.5"'+da+'/>'+
      '<text x="'+cx+'" y="'+(cy+Math.min(q,24)+13)+'" text-anchor="middle" font-size="12" fill="'+(on?'#e8ecf4':'#9aa6bd')+'">'+esc(글.slice(0,자))+'</text></g>'})})});
  s+='<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#2c3850"/>';
  for(var i=0;i<열.length;i++)s+='<line x1="'+(LW+CW*i)+'" x2="'+(LW+CW*i)+'" y1="24" y2="'+y+'" stroke="#2c3850"/>';
  document.getElementById('dist').innerHTML='<svg viewBox="0 0 '+W+' '+(y+4)+'" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#141b29"/><line x1="0" y1="0" x2="0" y2="8" stroke="#1f2a3d" stroke-width="4"/></pattern></defs>'+s+'</svg>';
  var 단='';['x','y'].forEach(function(k){단+='<div class="axb"><i>'+(k==='x'?'가로':'세로')+'</i>'+Object.keys(축이름).map(function(a){var on=(k==='x'?축X:축Y)===a;return '<button class="'+(on?'on':'')+'" onclick="축바꿈(\''+k+'\',\''+a+'\')">'+축이름[a]+'</button>'}).join('')+'</div>'});
  document.getElementById('axis').innerHTML=단;
- document.getElementById('dlg').innerHTML='<span>● 롱 · ▲ 숏 · ◆ 롱숏</span><span>노랑 = 론칭 · 점선 = 론칭 전·조회 모름</span><span>크기 = 최근 '+(B.기간30||'?')+'일 조회</span><span>빗금 = 빈자리</span>';
+ document.getElementById('dlg').innerHTML='<span><b style="color:#e3c27a">● 롱</b> · <b style="color:#7fbfb0">▲ 숏</b> · <b style="color:#a99fd6">◆ 롱숏</b></span><span>채움 = 론칭 · 빈 점선 = 론칭 전·조회 모름</span><span>크기 = 최근 '+(B.기간30||'?')+'일 조회</span><span>빗금 = 빈자리</span>';
  document.querySelectorAll('#dist [data-c]').forEach(function(x){x.onclick=function(){탭('ch');var d=document.querySelector('details.ch[data-c="'+x.dataset.c+'"]');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}});
  var ob=[],빈열={};열.forEach(function(x){빈열[x]=장.filter(function(g){return !(칸[x+'|'+g]||[]).length})});
  var 적=열.slice().sort(function(a,b){return 빈열[b].length-빈열[a].length})[0];
