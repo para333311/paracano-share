@@ -1,0 +1,83 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>클로드 창에 「주제 끝 압축」 붙이기</title>
+<style>
+body{font-family:-apple-system,"Pretendard","Malgun Gothic",sans-serif;background:#f6f4ef;color:#222;margin:0;padding:24px 16px;line-height:1.7}
+.w{max-width:720px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #e8608a}
+.sub{color:#777;margin-bottom:22px}
+.card{background:#fff;border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tip{background:#fff4f7;border:1px solid #f6c7d6}
+ol{padding-left:22px}li{margin:8px 0}
+.code{position:relative;background:#1e1e1e;color:#eee;border-radius:10px;padding:16px 14px 14px;margin:12px 0;font-family:Menlo,Consolas,monospace;font-size:14px;white-space:pre-wrap;word-break:break-all}
+.code button{position:absolute;top:8px;right:8px;background:#e8608a;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+.code button.ok{background:#3aa76d}
+b.k{background:#fff0b3;padding:0 4px;border-radius:4px}
+.small{color:#888;font-size:14px}
+</style></head><body><div class="w">
+<h1>예쁜❤️세은님께 💌</h1>
+<div class="sub">클로드 창에 「주제 끝 압축」 습관 붙이기 · 붙일지 말지는 세은님 판단이에요</div>
+
+<div class="card tip">
+<b>이게 뭐냐면요</b><br>
+클로드와 대화가 길어지면 느려지고 앞 얘기를 헷갈려요.<br>
+한 가지 일이 끝날 때마다 클로드가 답 끝에 이렇게 알려 줍니다.
+<div class="code" style="background:#2a2a2a">🗜 주제 끝
+/compact</div>
+그때 <b class="k">/compact</b> 를 복사해서 대화창에 붙여 넣고 보내면 대화가 요약·압축돼서 다시 가볍고 똑똑해져요.<br>
+파라님 창에서 써 보니 좋아서 같이 쓰시라고 드리는 거예요.
+</div>
+
+<h2>① 삼성 노트북 창</h2>
+<div class="card">
+<ol>
+<li>삼성 노트북에서 평소 쓰는 <b>클로드 코드 창</b>을 엽니다.</li>
+<li>아래 검은 상자의 <b>복사</b> 단추를 누릅니다.</li>
+<li>클로드 대화창에 붙여 넣고(<b class="k">Ctrl + V</b>) 보냅니다.</li>
+<li>클로드가 「넣었다」고 답하면 끝이에요.</li>
+<li>지금 열려 있는 창은 그대로 쓰시고, <b>새 창(새 대화)부터</b> 적용돼요.</li>
+</ol>
+<div class="code"><button onclick="cp(this)">복사</button>아래 규칙을 내 공통 규칙 파일(~/.claude/CLAUDE.md · 윈도는 C:\Users\내이름\.claude\CLAUDE.md)의 맨 끝에 더해 줘. 파일이 없으면 새로 만들고, 이미 있는 내용은 지우거나 바꾸지 마. 다 넣으면 넣은 내용을 보여 줘.
+
+- **주제 끝 압축 권함** — 한 주제(작업 묶음)가 끝났다고 판단되면 답 맨 끝에 「🗜 주제 끝」 한 줄 + 코드블럭 하나. 블럭 안은 `/compact` 명령어만(뒤에 말 붙이지 않음). 매번 X · 주제가 바뀔 때만.
+- **복사할 것은 코드블럭으로** — 주소·링크·명령어·붙여 넣을 문장처럼 내가 복사해 쓸 것은 항상 코드블럭 하나에 그것만 넣음.</div>
+</div>
+
+<h2>② 클라우드 창 (claude.ai 웹·앱의 Claude Code)</h2>
+<div class="card">
+<p class="small" style="margin-top:0">클라우드 창은 노트북 파일을 못 봐서, 그 창이 쓰는 <b>저장소</b> 안에 넣어야 해요.</p>
+<ol>
+<li>claude.ai 에서 쓰시는 <b>클라우드 코드 창</b>을 엽니다.</li>
+<li>아래 상자의 <b>복사</b> 단추를 누릅니다.</li>
+<li>대화창에 붙여 넣고 보냅니다.</li>
+<li>클로드가 「커밋·푸시했다」고 답하면 끝이에요.</li>
+<li><b>다음 새 세션부터</b> 적용돼요. 저장소가 여러 개면 저장소마다 한 번씩 해 주세요.</li>
+</ol>
+<div class="code"><button onclick="cp(this)">복사</button>아래 규칙을 이 저장소 맨 위 폴더의 CLAUDE.md 맨 끝에 더해 줘. 파일이 없으면 새로 만들고, 이미 있는 내용은 지우거나 바꾸지 마. 넣은 뒤 커밋하고 푸시해 줘. 다 하면 넣은 내용을 보여 줘.
+
+- **주제 끝 압축 권함** — 한 주제(작업 묶음)가 끝났다고 판단되면 답 맨 끝에 「🗜 주제 끝」 한 줄 + 코드블럭 하나. 블럭 안은 `/compact` 명령어만(뒤에 말 붙이지 않음). 매번 X · 주제가 바뀔 때만.
+- **복사할 것은 코드블럭으로** — 주소·링크·명령어·붙여 넣을 문장처럼 내가 복사해 쓸 것은 항상 코드블럭 하나에 그것만 넣음.</div>
+</div>
+
+<h2>③ 쓰는 법</h2>
+<div class="card">
+<ol>
+<li>일 하나가 끝나면 클로드 답 끝에 「🗜 주제 끝」과 <b class="k">/compact</b> 상자가 나와요.</li>
+<li>상자 오른쪽 위 <b>복사</b>를 누르고 대화창에 붙여 넣어 보내요.</li>
+<li>잠깐 뒤 「Compacted」가 뜨면 끝이에요. 하던 대화는 요약으로 이어집니다.</li>
+</ol>
+<div class="code"><button onclick="cp(this)">복사</button>/compact</div>
+<p class="small">안 나와도 괜찮아요. 대화가 길다 싶으면 언제든 위 /compact 를 직접 보내도 돼요.</p>
+</div>
+
+<h2>④ 다시 빼고 싶을 때</h2>
+<div class="card">
+<div class="code"><button onclick="cp(this)">복사</button>CLAUDE.md 에 넣은 「주제 끝 압축 권함」·「복사할 것은 코드블럭으로」 두 줄을 지워 줘. 다른 내용은 건드리지 마.</div>
+</div>
+
+<p class="small" style="text-align:center;margin-top:30px">파라님 드림 · 2026-12-06</p>
+</div>
+<script>
+function cp(b){const t=b.parentElement.innerText.replace(/^복사(됨 ✓)?\n?/,'');
+const done=()=>{b.textContent='복사됨 ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok')},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done)}else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}}
+</script></body></html>
