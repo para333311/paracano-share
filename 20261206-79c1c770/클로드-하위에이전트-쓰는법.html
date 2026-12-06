@@ -1,0 +1,89 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>클로드 하위 에이전트 쓰는 법</title>
+<style>
+body{font-family:-apple-system,"Pretendard","Malgun Gothic",sans-serif;background:#f6f4ef;color:#222;margin:0;padding:24px 16px;line-height:1.7}
+.w{max-width:720px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:5px solid #e8608a}
+.sub{color:#777;margin-bottom:22px}
+.card{background:#fff;border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tip{background:#fff4f7;border:1px solid #f6c7d6}
+ol{padding-left:22px}li{margin:8px 0}
+.code{position:relative;background:#1e1e1e;color:#eee;border-radius:10px;padding:16px 14px 14px;margin:12px 0;font-family:Menlo,Consolas,monospace;font-size:14px;white-space:pre-wrap;word-break:break-all}
+.code button{position:absolute;top:8px;right:8px;background:#e8608a;color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+.code button.ok{background:#3aa76d}
+b.k{background:#fff0b3;padding:0 4px;border-radius:4px}
+.small{color:#888;font-size:14px}
+</style></head><body><div class="w">
+<h1>예쁜❤️세은님께 💌</h1>
+<div class="sub">병렬 다음 단계 — 「하위 에이전트」 쓰는 법 · 써 볼지는 세은님 판단이에요</div>
+
+<div class="card tip">
+<b>병렬로 해 보니 빨라졌죠? 😊</b><br>
+저도 써 보니 좋았던 게 하나 더 있어서 드려요.<br>
+클로드가 일 조각을 <b>다른 클로드(하위 에이전트)</b>에게 나눠 맡기고, 결과 요약만 받아 정리하는 방식이에요.<br>
+팀장이 팀원 몇 명에게 일을 나눠 주는 것과 비슷해요.
+</div>
+
+<h2>① 왜 쓰나요 — 좋은 점</h2>
+<div class="card"><ol>
+<li><b>빨라져요</b> — 서로 상관없는 일 여러 개를 동시에 돌려요.</li>
+<li><b>대화창이 안 무거워져요</b> — 자료 뒤지기는 에이전트가 하고 결론만 받아서, 내 대화가 덜 길어지고 덜 헷갈려요.</li>
+<li><b>다른 눈으로 봐 줘요</b> — 자기가 만든 걸 자기가 검토하면 놓치기 쉬운데, 따로 맡기면 새로 봐요.</li>
+</ol></div>
+
+<h2>② 주의할 점 — 무조건 이득은 아니에요</h2>
+<div class="card"><ol>
+<li><b>토큰(사용량)이 더 들어요</b> — 맡길 때마다 상황을 처음부터 설명해야 해서, 여러 개를 동시에 쓰면 사용량이 몇 배로 빨리 차요.</li>
+<li><b>작은 일은 오히려 느려요</b> — 파일 한두 개·몇 분짜리는 설명하고 기다리는 시간이 더 걸려요. 그냥 직접 하는 게 빠르고 싸요.</li>
+<li><b>요약만 와요</b> — 세부를 놓치거나, 틀린 걸 자신 있게 보고할 때가 있어요. 그래서 결과 하나는 꼭 직접 확인하게 해요.</li>
+<li><b>같은 파일을 동시에 고치면 꼬여요</b> — 나눌 땐 서로 겹치지 않게.</li>
+</ol>
+<p class="small">👉 그래서 「무조건 써」가 아니라 <b>「토큰·시간 따져 보고 이득일 때만 써」</b>라고 일러 두는 게 핵심이에요.</p>
+</div>
+
+<h2>③ 언제 쓰고, 언제 안 쓰나</h2>
+<div class="card">
+<b>✅ 쓰면 좋을 때</b>
+<ul><li>업종 3개 리포트를 따로따로 조사할 때</li><li>폴더 안 파일 수십 개를 훑어 찾을 때</li><li>다 만든 자료를 「틀린 데 없나」 따로 검토받을 때</li></ul>
+<b>❌ 직접 하는 게 나을 때</b>
+<ul><li>문장 몇 줄·파일 하나 고치기</li><li>방금 한 일 이어서 조금 더 하기</li><li>앞 단계 결과를 봐야 다음 단계를 정할 수 있는 일(차례대로 해야 하는 일)</li></ul>
+</div>
+
+<h2>④ 클로드 창에 규칙으로 붙이기</h2>
+<div class="card">
+<p class="small" style="margin-top:0">한 번 붙여 두면 클로드가 알아서 따져 보고 써요. 지난번 「주제 끝 압축」과 같은 방법이에요.</p>
+<b>삼성 노트북 창</b>
+<div class="code"><button onclick="cp(this)">복사</button>아래 규칙을 내 공통 규칙 파일(~/.claude/CLAUDE.md · 윈도는 C:\Users\내이름\.claude\CLAUDE.md)의 맨 끝에 더해 줘. 파일이 없으면 새로 만들고, 이미 있는 내용은 지우거나 바꾸지 마. 다 넣으면 넣은 내용을 보여 줘.
+
+- **병렬·하위 에이전트는 이득일 때만** — 서로 상관없는 일은 한 번에 동시에(병렬) 처리. 하위 에이전트는 ① 여러 파일·자료를 넓게 뒤질 때 ② 서로 독립된 일 여러 개를 나눠 할 수 있을 때 ③ 내 판단에 안 묶인 다른 눈으로 검토가 필요할 때만 씀. 파일 한두 개·몇 분짜리 일은 직접 함(맡길 때 설명하고 요약 받는 데 토큰·시간이 더 듦). 맡길 땐 목표·이미 확인한 것·볼 파일·범위를 분명히 적고, 결과는 하나라도 직접 확인한 뒤 짧게 보고. 같은 파일을 여러 에이전트가 동시에 고치게 하지 않음. 에이전트를 썼으면 몇 개를 왜 썼는지 한 줄로 알려 줌.</div>
+<b>클라우드 창</b> <span class="small">(저장소마다 한 번)</span>
+<div class="code"><button onclick="cp(this)">복사</button>아래 규칙을 이 저장소 맨 위 폴더의 CLAUDE.md 맨 끝에 더해 줘. 파일이 없으면 새로 만들고, 이미 있는 내용은 지우거나 바꾸지 마. 넣은 뒤 커밋하고 푸시해 줘. 다 하면 넣은 내용을 보여 줘.
+
+- **병렬·하위 에이전트는 이득일 때만** — 서로 상관없는 일은 한 번에 동시에(병렬) 처리. 하위 에이전트는 ① 여러 파일·자료를 넓게 뒤질 때 ② 서로 독립된 일 여러 개를 나눠 할 수 있을 때 ③ 내 판단에 안 묶인 다른 눈으로 검토가 필요할 때만 씀. 파일 한두 개·몇 분짜리 일은 직접 함(맡길 때 설명하고 요약 받는 데 토큰·시간이 더 듦). 맡길 땐 목표·이미 확인한 것·볼 파일·범위를 분명히 적고, 결과는 하나라도 직접 확인한 뒤 짧게 보고. 같은 파일을 여러 에이전트가 동시에 고치게 하지 않음. 에이전트를 썼으면 몇 개를 왜 썼는지 한 줄로 알려 줌.</div>
+<p class="small">새 창(새 대화)부터 적용돼요.</p>
+</div>
+
+<h2>⑤ 그때그때 시키는 말 (바로 복사)</h2>
+<div class="card">
+<b>여러 갈래 조사를 나눠 맡길 때</b>
+<div class="code"><button onclick="cp(this)">복사</button>이 일은 서로 독립된 갈래로 나눠서 하위 에이전트로 동시에 해 줘. 갈래마다 목표·볼 자료·범위를 분명히 적어서 맡기고, 돌아온 결과는 하나 이상 직접 확인한 뒤 한 장으로 합쳐 줘. 에이전트를 몇 개 왜 썼는지도 한 줄로 알려 줘.</div>
+<b>다 만든 걸 따로 검토받을 때</b>
+<div class="code"><button onclick="cp(this)">복사</button>방금 만든 결과를 하위 에이전트 하나에게 검토시켜 줘. 네 결론은 알려 주지 말고 원자료만 줘서 틀린 숫자·빠진 것·어색한 곳만 찾게 해. 찾은 것 중 맞는 것만 고쳐서 보여 줘.</div>
+<b>쓸지 말지 먼저 따져 보게 할 때</b>
+<div class="code"><button onclick="cp(this)">복사</button>시작 전에 이 일을 직접 할지 하위 에이전트를 쓸지 토큰·시간 기준으로 먼저 판단해서 한 줄로 말해 주고, 이득인 쪽으로 진행해.</div>
+<b>이번엔 쓰지 말라고 할 때</b>
+<div class="code"><button onclick="cp(this)">복사</button>이번 일은 작으니까 하위 에이전트 쓰지 말고 직접 해 줘.</div>
+</div>
+
+<h2>⑥ 다시 빼고 싶을 때</h2>
+<div class="card">
+<div class="code"><button onclick="cp(this)">복사</button>CLAUDE.md 에 넣은 「병렬·하위 에이전트는 이득일 때만」 줄을 지워 줘. 다른 내용은 건드리지 마.</div>
+</div>
+
+<p class="small" style="text-align:center;margin-top:30px">파라님 드림 · 2026-12-06</p>
+</div>
+<script>
+function cp(b){const t=b.parentElement.innerText.replace(/^복사(됨 ✓)?\n?/,'');
+const done=()=>{b.textContent='복사됨 ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok')},1800)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done)}else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}}
+</script></body></html>
