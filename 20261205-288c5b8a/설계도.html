@@ -123,7 +123,7 @@ details.cmpd{margin-top:6px}details.cmpd summary{padding:4px 0;font-size:14px;co
 .tbl td.w{color:var(--hl)}
 </style></head><body><div class="wrap">
 <h1>🧭 채널 설계도</h1>
-<div class="sub"><!--판-->v2.19 · 2026-12-13<!--/판--> · 소재에서 론칭까지 · 영상 = 부품 9개 · 부품마다 원산지</div>
+<div class="sub"><!--판-->v2.20 · 2026-12-13<!--/판--> · 소재에서 론칭까지 · 영상 = 부품 9개 · 부품마다 원산지</div>
 <h2 style="font-size:16px;color:var(--hl);margin:16px 0 4px">한눈 분포도 <small style="color:var(--sub);font-weight:400;font-size:13px">기본 가로 시장 · 세로 장르 · 축 바꾸기 · 누르면 채널</small></h2>
 <div id="axis"></div><div class="dist" id="dist"></div><div class="dlg" id="dlg"></div><div class="obs" id="distobs"></div>
 <div class="tabs"><button id="tb-ch" onclick="탭('ch')">📺 채널</button><button id="tb-plan" onclick="탭('plan')">🧭 공정</button><button id="tb-book" onclick="탭('book')">📚 책</button><button id="tb-cmp" onclick="탭('cmp')">📊 부품 비교</button></div>
@@ -141,6 +141,7 @@ details.cmpd{margin-top:6px}details.cmpd summary{padding:4px 0;font-size:14px;co
 <h2>채널마다 원리 <small>다른 소재에 쓰려면 바꿀 칸</small></h2><div class="obs"><div class="cr"><b>퇴근길 노가리</b> — 그날 터진 뉴스 × 대담 생성기(노트북LM) × 실사 클립<div class="o">바꿀 칸: 소재 갈래(트렌드 갈래 이름) · 노트북LM 요청문 · 무대 틀(NV_판)</div></div><div class="cr"><b>야이노마</b> — 남의 발언 클립이 증거, 대담이 해석 — 클립 먼저 대본 나중<div class="o">바꿀 칸: 소재 사다리(메인뉴스 장부) · 논조 관문 · 클립 공급처 표(실영상.json)</div></div><div class="cr"><b>사연극장</b> — 남의 사연 = 줄거리, 팩 엔진 = 공정, 악역이 후킹<div class="o">바꿀 칸: 글 출처(컬투소재 8곳) · 화풍 표 · 포장 제목 틀</div></div><div class="cr"><b>조용한 심리학</b> — 벤치에서 터진 제목 꼴 × 해외에서 검증된 소재 × 웹툰<div class="o">바꿀 칸: 벤치 채널 풀 · 제목 꼴 · 그림체</div></div><div class="cr"><b>트렌드 2027</b> — 대형 브랜드 몰락의 「진짜 이유」 호기심 + 기사 근거 + 보도 화면<div class="o">바꿀 칸: 소재길 스위치(업종/책) · 요청문 p_*.txt · 꼬리표</div></div><div class="cr"><b>오늘의 강세테마</b> — 매일 공짜로 오는 브리핑 + 공식 시세 = 날마다 새 시황 숏<div class="o">바꿀 칸: 브리핑 출처 · 시세 원천 · 화면 틀</div></div><div class="cr"><b>내일같은날</b> — 남이 쓴 글 = 완성 대본, 우리는 낭독 + 화면만<div class="o">바꿀 칸: 글 출처(블로그 주소) · 목소리</div></div><div class="cr"><b>영어하는 고냥이</b> — 원어 장면 + 반복 듣기 틀 = 학습 쇼츠<div class="o">바꿀 칸: 설명 언어(--대상) · 장면 검색어</div></div><div class="cr"><b>Chisme Animado</b> — en 레인을 설명 언어만 바꿔 복제<div class="o">바꿀 칸: 설명 언어 하나</div></div><div class="cr"><b>Spilled Tea Toons</b> — 사연극장 엔진 그대로, 언어·화풍·대사극만 갈아끼움 ∥ 숏은 같은 배신·복수 마음을 K드라마 원본으로<div class="o">바꿀 칸: 언어 덧댐 파일 · 화풍 · 공급처 · 숏은 드라마 고르기 물음·공식 채널 풀</div></div><div class="cr"><b>いま、この人</b> — 지금 화제 인물 × 「당신이 몰랐던 N가지」 꼴<div class="o">바꿀 칸: 소재 갈래(트렌드 인물 → K해설로 개편 중)</div></div><div class="cr"><b>K-Délire</b> — 같은 예능 원본을 자막 언어만 바꿔 수출<div class="o">바꿀 칸: 자막·해설 언어 칸(채널표) 하나</div></div></div>
 </div>
 <details class="st" style="margin-top:22px"><summary><span class="tt"><b>📜 고친 기록</b><i>판마다 무엇이 바뀌었나</i></span><span class="chev">›</span></summary><div class="body"><ol id="log" style="margin:0;padding-left:22px;font-size:16px">
+<li>v2.20 · 2026-12-13 — 개편 기록 없는 채널은 초판 D+0 으로 표시·정렬(맨 아래쪽)</li>
 <li>v2.19 · 2026-12-13 — 채널 목록 개편 오래된 순 · 개편 D+ 칩을 채널명 위로</li>
 <li>v2.18 · 2026-12-13 — 채널 탭 기본 = 론칭 필터 · 아들·러닝 플리·라운지 플리는 맨 아래 열외</li>
 <li>v2.17 · 2026-12-13 — 예능 채널(ke·kj·cm·kz·kp·fr) 12/13 개편 기록 — 예능픽 새 꼴</li>
@@ -304,13 +305,13 @@ function 탭(t){['ch','plan','book','cmp'].forEach(function(x){document.getEleme
    if(m==null){점+=35;왜.push('조회 모름')}else if(m<100){점+=50}else if(m<1000){점+=25}   // 12/13 「최근중앙 칩 삭제 · 오른쪽 조회 보면 됨」
    if(c.개편){왜.push('개편 중')}
    else{var 일=c.개편일?Math.floor((Date.now()-new Date(c.개편일+'T00:00:00+09:00'))/864e5):null;
-    if(일==null){점+=40;왜.push('개편 기록 없음')}else if(일>=30){점+=40;왜.push('개편 D+'+일+' · 오래됨')}else if(일>=14){점+=25;왜.push('개편 D+'+일)}else if(일>=7){점+=10;왜.push('~개편 D+'+일+' · 새 꼴 '+(c.개편편==null?'?':c.개편편)+'편'+(c.판정가능?' · 판정 가능':''))}else{왜.push('~개편 D+'+일+' · 새 꼴 '+(c.개편편==null?'?':c.개편편)+'편')}}
+    if(일==null){왜.push('~초판 D+0')}else if(일>=30){점+=40;왜.push('개편 D+'+일+' · 오래됨')}else if(일>=14){점+=25;왜.push('개편 D+'+일)}else if(일>=7){점+=10;왜.push('~개편 D+'+일+' · 새 꼴 '+(c.개편편==null?'?':c.개편편)+'편'+(c.판정가능?' · 판정 가능':''))}else{왜.push('~개편 D+'+일+' · 새 꼴 '+(c.개편편==null?'?':c.개편편)+'편')}}
   }
   if(취미(c)){점=-1000;왜=['취미 · 열외']}
   return c._급={점:점,왜:왜}}
  function 줄(c){var 재=c.재고밖?'<span class="st2">당일</span>':(c.재고==null?'':'<span class="st2'+(c.재고===0&&c.상태==='론칭'?' zero':'')+'">재고 '+c.재고+'</span>');
   var 상=(c.상태==='론칭'?'론칭':c.상태==='쉼'?'쉼':'론칭 전 · '+c.단계)+(c.개편?' · 🔧 개편 '+c.단계:'');
-  var s='<details class="ch'+(c.상태==='론칭'?'':' prech')+'" data-c="'+c.코드+'"><summary><span class="cn">'+(function(){var h=급(c).왜.filter(function(w){return w.indexOf('개편')>=0});return h.length?'<span style="display:block;margin-bottom:4px">'+h.map(function(w){return w.charAt(0)==='~'?'<span class="st2" style="margin-left:0">'+w.slice(1)+'</span>':'<span class="st2 hot" style="margin-left:0">'+w+'</span>'}).join('')+'</span>':''})()+'<b>'+esc(c.이름)+'</b><i>'+언(c.언어)+' · '+c.형태+'<span class="st2'+(c.상태==='론칭'?'':' pre')+'">'+상+'</span>'+재+급(c).왜.filter(function(w){return w.indexOf('개편')<0}).map(function(w){return w.charAt(0)==='~'?'<span class="st2">'+w.slice(1)+'</span>':'<span class="st2 hot">'+w+'</span>'}).join('')+'</i></span><span class="cv">'+롱숏(c)+(B.기간일||7)+'일 조회</span><span class="chev">›</span></summary><dl class="kv">';
+  var s='<details class="ch'+(c.상태==='론칭'?'':' prech')+'" data-c="'+c.코드+'"><summary><span class="cn">'+(function(){var h=급(c).왜.filter(function(w){return (w.indexOf('개편')>=0||w.indexOf('초판')>=0)});return h.length?'<span style="display:block;margin-bottom:4px">'+h.map(function(w){return w.charAt(0)==='~'?'<span class="st2" style="margin-left:0">'+w.slice(1)+'</span>':'<span class="st2 hot" style="margin-left:0">'+w+'</span>'}).join('')+'</span>':''})()+'<b>'+esc(c.이름)+'</b><i>'+언(c.언어)+' · '+c.형태+'<span class="st2'+(c.상태==='론칭'?'':' pre')+'">'+상+'</span>'+재+급(c).왜.filter(function(w){return (w.indexOf('개편')<0&&w.indexOf('초판')<0)}).map(function(w){return w.charAt(0)==='~'?'<span class="st2">'+w.slice(1)+'</span>':'<span class="st2 hot">'+w+'</span>'}).join('')+'</i></span><span class="cv">'+롱숏(c)+(B.기간일||7)+'일 조회</span><span class="chev">›</span></summary><dl class="kv">';
   s+=칸('코드',c.코드)+칸('유튜브 이름',c.유튜브이름?esc(c.유튜브이름):(c.이름?esc(c.이름):''))+칸('언어',언(c.언어))+칸('장르',c.장르)+칸('형태',c.형태)+칸('시장',c.시장);
   s+=칸('상태',상+' — '+esc(c.단계왜||''))+(c.개편일?칸('최근 개편',(function(){var d=new Date(c.개편일+'T00:00:00+09:00'),n=Math.floor((Date.now()-d)/864e5);return (d.getMonth()+1)+'/'+d.getDate()+' (D+'+n+' · 새 꼴 '+(c.개편편==null?'모름':c.개편편+'편')+') — '+esc(c.개편무엇||'')+(c.판정가능?' · ✅ 판정 가능':'')})()):'')+칸((B.기간일||7)+'일 조회',((c.조회롱!=null?'롱 '+수(c.조회롱):'')+(c.조회롱!=null&&c.조회숏!=null?' · ':'')+(c.조회숏!=null?'숏 '+수(c.조회숏):''))||수(c.조회7))+칸('구독자',수(c.구독))+칸('최근 편 중앙',(function(){var a=[];if(c.중앙롱!=null)a.push('롱 '+수(c.중앙롱)+'('+c.중앙롱편+'편)');if(c.중앙숏!=null)a.push('숏 '+수(c.중앙숏)+'('+c.중앙숏편+'편)');return a.length?a.join(' · ')+' · 최근 10편씩':''})());
   s+=칸('공개된 편',c.공개편==null?'':c.공개편+'편 (9/21 뒤)')+칸('재고',c.재고밖?esc(c.재고밖):(c.재고==null?'':c.재고+'편 (예약 · 안 나감)'))+칸('다음 공개',c.다음?다음(c.다음):(c.재고밖||c.재고==null?'':'예약 없음'));
@@ -336,7 +337,7 @@ function 탭(t){['ch','plan','book','cmp'].forEach(function(x){document.getEleme
   if(!f){본.forEach(function(c){if(c.장르!==앞){L+='<div class="ph" style="margin-top:18px">'+c.장르+'</div>';앞=c.장르}L+=줄(c)});
    if(취.length)L+='<div class="ph" style="margin-top:18px">열외 <small>매일 안 올리는 채널(아들·러닝·라운지) · 맨 아래</small></div>'+취.map(줄).join('');
    if(쉼.length){L+='<div class="ph" style="margin-top:18px">쉼 <small>해지·긴 쉼</small></div>'+쉼.map(줄).join('')}}
-  else{var 거 =줄들.filter(거름[f]).sort(function(a,b){return 취미(a)-취미(b)||String(a.개편일||'0000').localeCompare(String(b.개편일||'0000'))});/* 12/13 파라님 「개편 오래된 순서로」 — 개편일 오래된 것이 위(기록 없음이 맨 위) */if(f==='조회')거=거.slice().sort(function(a,b){return (b.조회7||0)-(a.조회7||0)});
+  else{var 거 =줄들.filter(거름[f]).sort(function(a,b){return 취미(a)-취미(b)||String(a.개편일||'9999').localeCompare(String(b.개편일||'9999'))});/* 12/13 파라님 「개편 오래된 순서로」 — 개편일 오래된 것이 위(기록 없음이 맨 위) */if(f==='조회')거=거.slice().sort(function(a,b){return (b.조회7||0)-(a.조회7||0)});
    L+='<div class="ph" style="margin-top:14px">'+이름[f]+' · '+거.length+'곳 <small>다시 누르면 전체</small></div>'+(거.length?거.map(줄).join(''):'<div class="none">해당 채널 없음</div>')}
   L+='<div class="ft">갱신 '+(B.갱신||'-')+' · 조회 = 성과장부 스냅숏 차 · 구독 '+(B.구독날||'-')+' · 모르는 칸은 「모름」</div>';
   목록.innerHTML=L;
