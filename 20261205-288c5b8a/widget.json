@@ -13,6 +13,7 @@
  },
  "런칭": [
   {
+   "코드": "js",
    "이름": "KD Decoded",
    "d": 1,
    "재고": 2,
@@ -20,6 +21,7 @@
    "숏": 1319
   },
   {
+   "코드": "fr",
    "이름": "K-Délire",
    "d": 3,
    "재고": 2,
@@ -27,6 +29,7 @@
    "숏": 1800
   },
   {
+   "코드": "cm",
    "이름": "K-Show ES",
    "d": 3,
    "재고": 3,
@@ -34,6 +37,7 @@
    "숏": 26
   },
   {
+   "코드": "kj",
    "이름": "韓バラ",
    "d": 3,
    "재고": 3,
@@ -41,6 +45,7 @@
    "숏": 159
   },
   {
+   "코드": "kz",
    "이름": "韓綜",
    "d": 3,
    "재고": 3,
@@ -48,6 +53,7 @@
    "숏": 793
   },
   {
+   "코드": "ke",
    "이름": "K-Variety",
    "d": 3,
    "재고": 2,
@@ -55,6 +61,7 @@
    "숏": 220
   },
   {
+   "코드": "kp",
    "이름": "Zoeira",
    "d": 3,
    "재고": 2,
@@ -62,6 +69,7 @@
    "숏": 1725
   },
   {
+   "코드": "ht",
    "이름": "엄마야담",
    "d": 4,
    "재고": 3,
@@ -69,6 +77,7 @@
    "숏": 3127
   },
   {
+   "코드": "oh",
    "이름": "심리학",
    "d": 7,
    "재고": 3,
@@ -76,6 +85,7 @@
    "숏": 11986
   },
   {
+   "코드": "es",
    "이름": "いま",
    "d": 10,
    "재고": 3,
@@ -83,6 +93,7 @@
    "숏": 341
   },
   {
+   "코드": "ca",
    "이름": "Chisme",
    "d": 11,
    "재고": 3,
@@ -90,6 +101,7 @@
    "숏": 2808
   },
   {
+   "코드": "en",
    "이름": "고냥이",
    "d": 15,
    "재고": 3,
@@ -97,6 +109,7 @@
    "숏": 5386
   },
   {
+   "코드": "tr",
    "이름": "트렌드",
    "d": 16,
    "재고": 2,
@@ -104,6 +117,7 @@
    "숏": 2069
   },
   {
+   "코드": "pl",
    "이름": "야이노마",
    "d": 17,
    "재고": 2,
@@ -111,6 +125,7 @@
    "숏": 7044
   },
   {
+   "코드": "uf",
    "이름": "강세테마",
    "d": 20,
    "재고": 0,
@@ -118,6 +133,7 @@
    "숏": 4596
   },
   {
+   "코드": "ng",
    "이름": "노가리",
    "d": 21,
    "재고": 0,
@@ -125,6 +141,7 @@
    "숏": 0
   },
   {
+   "코드": "sy",
    "이름": "사연극장",
    "d": 22,
    "재고": 3,
@@ -132,6 +149,7 @@
    "숏": 7217
   },
   {
+   "코드": "nl",
    "이름": "내일",
    "d": 25,
    "재고": 0,
@@ -139,6 +157,7 @@
    "숏": 319
   },
   {
+   "코드": "p2",
    "이름": "Pacemaker Run",
    "d": null,
    "재고": 0,
@@ -146,6 +165,7 @@
    "숏": 0
   },
   {
+   "코드": "p3",
    "이름": "판결문 뒷장",
    "d": null,
    "재고": 3,
@@ -153,6 +173,7 @@
    "숏": 7133
   },
   {
+   "코드": "p4",
    "이름": "떡상쇼츠",
    "d": null,
    "재고": 2,
@@ -160,6 +181,7 @@
    "숏": 29872
   },
   {
+   "코드": "kd",
    "이름": "zum Lachen",
    "d": null,
    "재고": 2,
@@ -167,6 +189,7 @@
    "숏": 18
   },
   {
+   "코드": "son",
    "이름": "과묵한 아들에게 전함",
    "d": null,
    "재고": 2,
@@ -179,5 +202,41 @@
   "클로드리셋": 1797692400,
   "agy주간": 84,
   "agy풀림": "2026-12-19T22:55:17Z"
+ },
+ "링크": {
+  "타일": {
+   "재고빈": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#f=%EB%B9%88",
+   "런칭": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#f=%EB%A1%A0",
+   "진행중": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#f=%EC%A0%84",
+   "레디": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#f=%EB%A0%88",
+   "준비계정": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#f=%EC%A4%80"
+  },
+  "채널": {
+   "js": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=js",
+   "fr": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=fr",
+   "cm": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=cm",
+   "kj": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=kj",
+   "kz": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=kz",
+   "ke": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=ke",
+   "kp": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=kp",
+   "ht": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=ht",
+   "oh": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=oh",
+   "es": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=es",
+   "ca": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=ca",
+   "en": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=en",
+   "tr": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=tr",
+   "pl": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=pl",
+   "uf": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=uf",
+   "ng": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=ng",
+   "sy": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=sy",
+   "nl": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=nl",
+   "p2": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=p2",
+   "p3": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=p3",
+   "p4": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=p4",
+   "kd": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=kd",
+   "son": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html#c=son"
+  },
+  "클로드": "https://claude.ai/settings/usage",
+  "설계도": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html"
  }
 }
