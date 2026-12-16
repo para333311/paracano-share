@@ -123,7 +123,7 @@ details.cmpd{margin-top:6px}details.cmpd summary{padding:4px 0;font-size:14px;co
 .tbl td.w{color:var(--hl)}
 </style></head><body><div class="wrap">
 <button onclick="location.replace(location.pathname+'?r='+Date.now())" style="float:right;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px">🔄 새로고침</button><h1>🧭 채널 설계도</h1>
-<div class="sub"><!--판-->v2.33 · 2026-12-16<!--/판--> · 소재에서 런칭까지 · 영상 = 부품 9개 · 부품마다 원산지</div>
+<div class="sub"><!--판-->v2.34 · 2026-12-16<!--/판--> · 소재에서 런칭까지 · 영상 = 부품 9개 · 부품마다 원산지</div>
 <div class="tabs"><button id="tb-ch" onclick="탭('ch')">📺 채널</button><button id="tb-plan" onclick="탭('plan')">🧭 공정</button><button id="tb-book" onclick="탭('book')">📚 책</button><button id="tb-cmp" onclick="탭('cmp')">📊 부품 비교</button></div>
 <div id="tab-ch" class="cb"><div id="cbsum" class="sum"></div><div id="cbadm" style="font-size:13px;color:var(--sub);text-align:center;margin:2px 0 6px"></div><h2>채널 목록 <small>급한 순 · 누르면 상태 + 부품표</small></h2><div id="cblist"></div></div>
 <div id="tab-plan" hidden>
@@ -139,6 +139,7 @@ details.cmpd{margin-top:6px}details.cmpd summary{padding:4px 0;font-size:14px;co
 <h2>채널마다 원리 <small>다른 소재에 쓰려면 바꿀 칸</small></h2><div class="obs"><div class="cr"><b>퇴근길 노가리</b> — 그날 터진 뉴스 × 대담 생성기(노트북LM) × 실사 클립<div class="o">바꿀 칸: 소재 갈래(트렌드 갈래 이름) · 노트북LM 요청문 · 무대 틀(NV_판)</div></div><div class="cr"><b>야이노마</b> — 남의 발언 클립이 증거, 대담이 해석 — 클립 먼저 대본 나중<div class="o">바꿀 칸: 소재 사다리(메인뉴스 장부) · 논조 관문 · 클립 공급처 표(실영상.json)</div></div><div class="cr"><b>사연극장</b> — 남의 사연 = 줄거리, 팩 엔진 = 공정, 악역이 후킹<div class="o">바꿀 칸: 글 출처(컬투소재 8곳) · 화풍 표 · 포장 제목 틀</div></div><div class="cr"><b>조용한 심리학</b> — 벤치에서 터진 제목 꼴 × 해외에서 검증된 소재 × 웹툰<div class="o">바꿀 칸: 벤치 채널 풀 · 제목 꼴 · 그림체</div></div><div class="cr"><b>트렌드 2027</b> — 대형 브랜드 몰락의 「진짜 이유」 호기심 + 기사 근거 + 보도 화면<div class="o">바꿀 칸: 소재길 스위치(업종/책) · 요청문 p_*.txt · 꼬리표</div></div><div class="cr"><b>오늘의 강세테마</b> — 매일 공짜로 오는 브리핑 + 공식 시세 = 날마다 새 시황 숏<div class="o">바꿀 칸: 브리핑 출처 · 시세 원천 · 화면 틀</div></div><div class="cr"><b>내일같은날</b> — 남이 쓴 글 = 완성 대본, 우리는 낭독 + 화면만<div class="o">바꿀 칸: 글 출처(블로그 주소) · 목소리</div></div><div class="cr"><b>영어하는 고냥이</b> — 원어 장면 + 반복 듣기 틀 = 학습 쇼츠<div class="o">바꿀 칸: 설명 언어(--대상) · 장면 검색어</div></div><div class="cr"><b>Chisme Animado</b> — en 레인을 설명 언어만 바꿔 복제<div class="o">바꿀 칸: 설명 언어 하나</div></div><div class="cr"><b>Spilled Tea Toons</b> — 사연극장 엔진 그대로, 언어·화풍·대사극만 갈아끼움 ∥ 숏은 같은 배신·복수 마음을 K드라마 원본으로<div class="o">바꿀 칸: 언어 덧댐 파일 · 화풍 · 공급처 · 숏은 드라마 고르기 물음·공식 채널 풀</div></div><div class="cr"><b>いま、この人</b> — 지금 화제 인물 × 「당신이 몰랐던 N가지」 꼴<div class="o">바꿀 칸: 소재 갈래(트렌드 인물 → K해설로 개편 중)</div></div><div class="cr"><b>K-Délire</b> — 같은 예능 원본을 자막 언어만 바꿔 수출<div class="o">바꿀 칸: 자막·해설 언어 칸(채널표) 하나</div></div></div>
 </div>
 <details class="st" style="margin-top:22px"><summary><span class="tt"><b>📜 고친 기록</b><i>판마다 무엇이 바뀌었나</i></span><span class="chev">›</span></summary><div class="body"><ol id="log" style="margin:0;padding-left:22px;font-size:16px">
+<li>v2.34 · 2026-12-16 — 설계도: 주소 해시 #f=칸 · #c=채널 로 바로 열기(폰 위젯 블록 링크)</li>
 <li>v2.33 · 2026-12-16 — K-Drama Decoded 개편일 12/15로 고침(D+1) · 라운지 첫 편 공개 반영</li>
 <li>v2.32 · 2026-12-16 — 탭을 맨 위로 · 분포도(지도)는 아래로</li>
 <li>v2.31 · 2026-12-16 — 맨 위 새로고침 버튼</li>
@@ -369,6 +370,10 @@ function 탭(t){['ch','plan','book','cmp'].forEach(function(x){document.getEleme
  document.querySelectorAll('#cbsum [data-f]').forEach(function(x){x.style.cursor='pointer';x.onclick=function(){지금=(지금===x.dataset.f?null:x.dataset.f);그리기(지금);if(지금)목록.scrollIntoView({behavior:'smooth',block:'start'})}});
  그리기(지금);
  document.querySelectorAll('#dist [data-c]').forEach(function(x){x.onclick=function(){var d=목록.querySelector('details.ch[data-c="'+x.dataset.c+'"]');if(!d){지금=null;그리기(null);d=목록.querySelector('details.ch[data-c="'+x.dataset.c+'"]')}if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}});
+ /* 12/16 폰 위젯 링크 — 주소 끝 #f=빈|론|전|레|준 (상단 칸 거름) · #c=<채널코드> (그 채널 열기) · 위젯이 이 주소를 엶 */
+ (function(){var m=decodeURIComponent(location.hash||'').replace(/^#/,'').split('&').reduce(function(o,kv){var a=kv.split('=');if(a[0])o[a[0]]=a[1];return o},{});
+  if(m.f){지금=m.f;그리기(지금);목록.scrollIntoView({block:'start'})}
+  else if(m.c){var d=목록.querySelector('details.ch[data-c="'+m.c+'"]');if(!d){지금=null;그리기(null);d=목록.querySelector('details.ch[data-c="'+m.c+'"]')}if(d){d.open=true;d.scrollIntoView({block:'start'})}}})();
 })();
 </script>
 <div id="toast"></div></body></html>
