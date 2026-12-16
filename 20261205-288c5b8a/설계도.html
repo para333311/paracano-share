@@ -345,7 +345,7 @@ function 탭(t){['ch','plan','book','cmp','new'].forEach(function(x){document.ge
  function 분해칩(c){var d=c.분해;if(!d)return '<span class="st2" style="border-style:dashed">분해 아직</span>';
   return '<span class="st2'+(d.합['❌']?' hot':'')+'">분해 ❌'+d.합['❌']+' · ❔'+d.합['❔']+'</span>'}
  function 분해판(c){var T=B.점검표||[],d=c.분해,칸=(d&&d.칸)||{},묶=[],h='<div class="bh">';
-  T.forEach(function(t){var g=t.묶음.split(' · ')[0];if(!묶.length||묶[묶.length-1].g!==g)묶.push({g:g,t:[]});묶[묶.length-1].t.push(t)});
+  T.forEach(function(t){var g=t.묶음.split(' · ')[0].replace('개편 진행','개편');if(!묶.length||묶[묶.length-1].g!==g)묶.push({g:g,t:[]});묶[묶.length-1].t.push(t)});
   h+='<div class="bt">🔧 조립 ↔ 분해 <small>'+(d?('분해 '+d.때+' · ✅'+d.합['✅']+' ❌'+d.합['❌']+' ➖'+d.합['➖']+' ❔'+d.합['❔']):'분해 아직 — 「'+esc(c.이름)+' 채널현황분석」')+'</small></div>';
   h+='<div class="bc">'+묶.map(function(m){return '<div class="bg"><span>'+m.g+'</span>'+m.t.map(function(t){var r=칸[t.번]||'❔',k=r==='✅'?'ok':r==='❌'?'no':r==='➖'?'na':'un';return '<i class="bd '+k+'" title="'+t.번+' '+esc(t.물음)+(t.조립?' 〔조립: '+esc(t.조립)+'〕':'')+'"></i>'}).join('')+'</div>'}).join('')+'</div>';
   if(d){h+='<div class="bn">다음 칸 · '+esc(d.다음)+'</div>';
