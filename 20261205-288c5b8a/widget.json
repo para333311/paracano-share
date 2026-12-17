@@ -1,15 +1,15 @@
 {
- "갱신": "12/17 10:20",
+ "갱신": "12/17 10:21",
  "타일": {
   "재고빈": 0,
-  "런칭": 12,
-  "진행중": 12,
+  "런칭": 23,
+  "진행중": 1,
   "레디": 5,
   "준비계정": 2
  },
  "조회7일": {
-  "롱": 9150,
-  "숏": 43421
+  "롱": 9152,
+  "숏": 77879
  },
  "런칭": [
   {
@@ -49,6 +49,23 @@
    "롱순위": 7
   },
   {
+   "코드": "en",
+   "이름": "고냥이",
+   "d": 16,
+   "재고": 3,
+   "롱": 0,
+   "숏": 5381
+  },
+  {
+   "코드": "ca",
+   "이름": "Chisme",
+   "d": 12,
+   "재고": 2,
+   "롱": 1,
+   "숏": 1823,
+   "롱순위": 10
+  },
+  {
    "코드": "es",
    "이름": "いま",
    "d": 11,
@@ -83,6 +100,46 @@
    "숏": 302
   },
   {
+   "코드": "cm",
+   "이름": "K-Show ES",
+   "d": 4,
+   "재고": 2,
+   "롱": 0,
+   "숏": 25
+  },
+  {
+   "코드": "kj",
+   "이름": "韓バラ",
+   "d": 4,
+   "재고": 3,
+   "롱": 0,
+   "숏": 159
+  },
+  {
+   "코드": "kz",
+   "이름": "韓綜",
+   "d": 4,
+   "재고": 3,
+   "롱": 0,
+   "숏": 783
+  },
+  {
+   "코드": "ke",
+   "이름": "K-Variety",
+   "d": 4,
+   "재고": 2,
+   "롱": 0,
+   "숏": 220
+  },
+  {
+   "코드": "kp",
+   "이름": "Zoeira",
+   "d": 4,
+   "재고": 1,
+   "롱": 0,
+   "숏": 1725
+  },
+  {
    "코드": "js",
    "이름": "KD Decoded",
    "d": 2,
@@ -107,6 +164,39 @@
    "롱": 30,
    "숏": 0,
    "롱순위": 6
+  },
+  {
+   "코드": "p3",
+   "이름": "판결문 뒷장",
+   "d": null,
+   "재고": 2,
+   "롱": 0,
+   "숏": 6809
+  },
+  {
+   "코드": "p4",
+   "이름": "떡상쇼츠",
+   "d": null,
+   "재고": 1,
+   "롱": 0,
+   "숏": 17275
+  },
+  {
+   "코드": "kd",
+   "이름": "zum Lachen",
+   "d": null,
+   "재고": 1,
+   "롱": 0,
+   "숏": 18
+  },
+  {
+   "코드": "son",
+   "이름": "과묵한 아들에게 전함",
+   "d": null,
+   "재고": 1,
+   "롱": 1,
+   "숏": 240,
+   "롱순위": 11
   },
   {
    "코드": "nl",
@@ -137,13 +227,24 @@
    "uf": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=uf",
    "pl": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=pl",
    "tr": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=tr",
+   "en": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=en",
+   "ca": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ca",
    "es": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=es",
    "oh": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=oh",
    "ht": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ht",
    "fr": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=fr",
+   "cm": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=cm",
+   "kj": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kj",
+   "kz": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kz",
+   "ke": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ke",
+   "kp": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kp",
    "js": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=js",
    "sy": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=sy",
    "p2": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p2",
+   "p3": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p3",
+   "p4": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p4",
+   "kd": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kd",
+   "son": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=son",
    "nl": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=nl"
   },
   "클로드": "https://claude.ai/settings/usage",
