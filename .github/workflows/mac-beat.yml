@@ -39,5 +39,14 @@ jobs:
           봇·레인·알림이 멈춰 있을 수 있음
 
           할 일: 맥 전원·인터넷 확인"
+          if [ "$MANUAL" = "true" ]; then   # 손으로 돌린 시험 — 진짜 경보(🔴)와 같은 꼴로 보내지 않는다(12/24 파라님 「정상인데 왜 빨간 버튼을 붙여?」)
+            TEXT="🧪 시험 — 맥은 정상입니다
+          ━━━━━━━━━━
+
+          맥이 멈추면 알려 주는 글이 잘 가는지 본 것
+          마지막 신호 ${LAST}
+
+          할 일 없음"
+          fi
           TEXT=$(printf '%s' "$TEXT" | sed 's/^ *//')
           curl -s -o /dev/null -w '%{http_code}\n' --data-urlencode "chat_id=$C" --data-urlencode "text=$TEXT" "https://api.telegram.org/bot$T/sendMessage"
