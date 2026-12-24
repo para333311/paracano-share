@@ -1,0 +1,43 @@
+name: 맥 생존 알림
+# 맥이 30분마다 변수 MAC_BEAT 에 시각을 적는다. 3시간 넘게 묵으면 텔레그램 한 통.
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+    inputs:
+      limit_hours:
+        description: '시험용 — 이 시간(시) 넘게 묵으면 알림'
+        default: '3'
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          T: ${{ secrets.TG_TOKEN }}
+          C: ${{ secrets.TG_CHAT }}
+          BEAT: ${{ vars.MAC_BEAT }}
+          LIMIT: ${{ github.event.inputs.limit_hours || '3' }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          NOW=$(date +%s)
+          [ -z "$BEAT" ] && { echo "맥박 값 없음"; exit 0; }
+          H=$(( (NOW - BEAT) / 3600 ))
+          LAST=$(TZ=Asia/Seoul date -d "@$BEAT" '+%m/%d %H:%M')
+          echo "마지막 맥박 $LAST · ${H}시간 전 · 기준 ${LIMIT}시간"
+          SEND=0
+          if [ "$MANUAL" = "true" ]; then
+            [ "$H" -ge "$LIMIT" ] && SEND=1
+          elif [ "$H" -eq 3 ] || [ "$H" -eq 4 ] || { [ "$H" -gt 4 ] && [ $((H % 24)) -eq 3 ]; }; then
+            SEND=1
+          fi
+          [ "$SEND" -eq 0 ] && exit 0
+          TEXT="🔴 맥이 ${H}시간째 조용합니다
+          ━━━━━━━━━━
+
+          마지막 신호 ${LAST}
+          봇·레인·알림이 멈춰 있을 수 있음
+
+          할 일: 맥 전원·인터넷 확인"
+          TEXT=$(printf '%s' "$TEXT" | sed 's/^ *//')
+          curl -s -o /dev/null -w '%{http_code}\n' --data-urlencode "chat_id=$C" --data-urlencode "text=$TEXT" "https://api.telegram.org/bot$T/sendMessage"
