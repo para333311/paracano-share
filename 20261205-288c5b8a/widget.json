@@ -1,4 +1,5 @@
 {
+ "떡상시리즈": null,
  "볼채널": {
   "코드": "ng",
   "이름": "노가리",
@@ -182,22 +183,6 @@
    "숏": 6129
   },
   {
-   "코드": "p4",
-   "이름": "떡상쇼츠",
-   "d": null,
-   "재고": 9,
-   "롱": 0,
-   "숏": 11972
-  },
-  {
-   "코드": "tt",
-   "이름": "떡상실험실",
-   "d": null,
-   "재고": 6,
-   "롱": 0,
-   "숏": 0
-  },
-  {
    "코드": "kd",
    "이름": "zum Lachen",
    "d": null,
@@ -239,10 +224,26 @@
    "롱": 20,
    "숏": 2298,
    "롱순위": 10
+  },
+  {
+   "코드": "p4",
+   "이름": "떡상쇼츠",
+   "d": null,
+   "재고": 9,
+   "롱": 0,
+   "숏": 11972
+  },
+  {
+   "코드": "tt",
+   "이름": "떡상실험실",
+   "d": null,
+   "재고": 6,
+   "롱": 0,
+   "숏": 0
   }
  ],
  "사용량": {
-  "클로드주간": 56,
+  "클로드주간": 58,
   "클로드리셋": 1798297200,
   "agy주간": 16,
   "agy풀림": "2026-12-30T22:22:52Z"
@@ -276,13 +277,13 @@
    "sy": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=sy",
    "p2": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p2",
    "p3": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p3",
-   "p4": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p4",
-   "tt": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=tt",
    "kd": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kd",
    "pli": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=pli",
    "son": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=son",
    "sd": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=sd",
-   "nl": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=nl"
+   "nl": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=nl",
+   "p4": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p4",
+   "tt": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=tt"
   },
   "클로드": "https://claude.ai/settings/usage",
   "설계도": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html",
