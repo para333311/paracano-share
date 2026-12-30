@@ -1,0 +1,323 @@
+{
+ "떡상시리즈": null,
+ "볼채널": {
+  "코드": "sy",
+  "이름": "어쩌다",
+  "까닭": "지금 점검하는 중",
+  "손": "손 일 — kofiapara333311 OTP"
+ },
+ "재고빈채널": [
+  "ht",
+  "pl",
+  "tr",
+  "p4",
+  "tt",
+  "kk",
+  "qq",
+  "ca",
+  "cm",
+  "kj",
+  "kz",
+  "ke",
+  "js"
+ ],
+ "갱신": "12/30 14:17",
+ "타일": {
+  "재고빈": 13,
+  "런칭": 28,
+  "진행중": 3,
+  "레디": 4,
+  "준비계정": 3,
+  "학교": 0
+ },
+ "조회7일": {
+  "롱": 23380,
+  "숏": 144499
+ },
+ "런칭": [
+  {
+   "코드": "uf",
+   "이름": "강세테마",
+   "d": 34,
+   "재고": 0,
+   "롱": 3446,
+   "숏": 1896,
+   "롱순위": 2
+  },
+  {
+   "코드": "en",
+   "이름": "고냥이",
+   "d": 29,
+   "재고": 3,
+   "롱": 0,
+   "숏": 5838
+  },
+  {
+   "코드": "oh",
+   "이름": "심리학",
+   "d": 21,
+   "재고": 3,
+   "롱": 10669,
+   "숏": 4343,
+   "롱순위": 1
+  },
+  {
+   "코드": "fr",
+   "이름": "Sans déconner",
+   "d": 17,
+   "재고": 1,
+   "롱": 0,
+   "숏": 25
+  },
+  {
+   "코드": "kz",
+   "이름": "最好是啦",
+   "d": 17,
+   "재고": 0,
+   "롱": 0,
+   "숏": 1160
+  },
+  {
+   "코드": "kp",
+   "이름": "Tá de brincadeira",
+   "d": 17,
+   "재고": 1,
+   "롱": 0,
+   "숏": 5036
+  },
+  {
+   "코드": "ng",
+   "이름": "노가리",
+   "d": 5,
+   "재고": 1,
+   "롱": 2940,
+   "숏": 3341,
+   "롱순위": 4
+  },
+  {
+   "코드": "tr",
+   "이름": "あのシーン",
+   "d": 4,
+   "재고": 0,
+   "롱": 0,
+   "숏": 0
+  },
+  {
+   "코드": "ca",
+   "이름": "No Puede Ser",
+   "d": 4,
+   "재고": 0,
+   "롱": 0,
+   "숏": 3716
+  },
+  {
+   "코드": "cm",
+   "이름": "Qué Drama",
+   "d": 4,
+   "재고": 0,
+   "롱": 0,
+   "숏": 12
+  },
+  {
+   "코드": "kj",
+   "이름": "それマジの話",
+   "d": 4,
+   "재고": 0,
+   "롱": 0,
+   "숏": 10
+  },
+  {
+   "코드": "ke",
+   "이름": "Wait, What",
+   "d": 4,
+   "재고": 0,
+   "롱": 0,
+   "숏": 40
+  },
+  {
+   "코드": "js",
+   "이름": "Wait For The Scene",
+   "d": 4,
+   "재고": 0,
+   "롱": 0,
+   "숏": 4341
+  },
+  {
+   "코드": "es",
+   "이름": "その話",
+   "d": 2,
+   "재고": 1,
+   "롱": 2415,
+   "숏": 19424,
+   "롱순위": 5
+  },
+  {
+   "코드": "ht",
+   "이름": "그 드라마",
+   "d": 2,
+   "재고": 0,
+   "롱": 359,
+   "숏": 36580,
+   "롱순위": 6
+  },
+  {
+   "코드": "pl",
+   "이름": "야이노마",
+   "d": 2,
+   "재고": 0,
+   "롱": 160,
+   "숏": 6764,
+   "롱순위": 7
+  },
+  {
+   "코드": "sy",
+   "이름": "어쩌다",
+   "d": -1,
+   "재고": 1,
+   "롱": 3219,
+   "숏": 257,
+   "롱순위": 3
+  },
+  {
+   "코드": "p2",
+   "이름": "Pacemaker Run",
+   "d": null,
+   "재고": 0,
+   "롱": 33,
+   "숏": 0,
+   "롱순위": 9
+  },
+  {
+   "코드": "p3",
+   "이름": "판결문 뒷장",
+   "d": null,
+   "재고": 3,
+   "롱": 0,
+   "숏": 5983
+  },
+  {
+   "코드": "yu",
+   "이름": "또터졌네",
+   "d": null,
+   "재고": 3,
+   "롱": 0,
+   "숏": 22309
+  },
+  {
+   "코드": "kk",
+   "이름": "아 들켰다",
+   "d": null,
+   "재고": 0,
+   "롱": 0,
+   "숏": 3816
+  },
+  {
+   "코드": "qq",
+   "이름": "ツッコミ日和",
+   "d": null,
+   "재고": 0,
+   "롱": 0,
+   "숏": 2587
+  },
+  {
+   "코드": "kd",
+   "이름": "Kann nicht sein",
+   "d": null,
+   "재고": 1,
+   "롱": 0,
+   "숏": 8
+  },
+  {
+   "코드": "pli",
+   "이름": "Cozy Jazz",
+   "d": null,
+   "재고": 0,
+   "롱": 123,
+   "숏": 0,
+   "롱순위": 8
+  },
+  {
+   "코드": "son",
+   "이름": "과묵한 아들에게 전함",
+   "d": null,
+   "재고": 2,
+   "롱": 3,
+   "숏": 33,
+   "롱순위": 11
+  },
+  {
+   "코드": "nl",
+   "이름": "내일",
+   "d": 39,
+   "재고": 0,
+   "롱": 13,
+   "숏": 1409,
+   "롱순위": 10
+  },
+  {
+   "코드": "p4",
+   "이름": "그 장면 한 번 더",
+   "d": 4,
+   "재고": 0,
+   "롱": 0,
+   "숏": 11697
+  },
+  {
+   "코드": "tt",
+   "이름": "그게 진짜라고",
+   "d": 4,
+   "재고": 0,
+   "롱": 0,
+   "숏": 3874
+  }
+ ],
+ "사용량": {
+  "클로드주간": 46,
+  "클로드리셋": 1798902000,
+  "제미나이주간": 15,
+  "제미나이풀림": "2027-01-02T19:44"
+ },
+ "링크": {
+  "타일": {
+   "재고빈": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?f=%EB%B9%88",
+   "런칭": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?f=%EB%A1%A0",
+   "진행중": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?f=%EC%A0%84",
+   "레디": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?f=%EB%A0%88",
+   "준비계정": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?f=%EC%A4%80",
+   "학교": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?f=%ED%95%99"
+  },
+  "채널": {
+   "uf": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=uf",
+   "en": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=en",
+   "oh": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=oh",
+   "fr": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=fr",
+   "kz": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kz",
+   "kp": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kp",
+   "ng": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ng",
+   "tr": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=tr",
+   "ca": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ca",
+   "cm": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=cm",
+   "kj": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kj",
+   "ke": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ke",
+   "js": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=js",
+   "es": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=es",
+   "ht": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ht",
+   "pl": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=pl",
+   "sy": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=sy",
+   "p2": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p2",
+   "p3": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p3",
+   "yu": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=yu",
+   "kk": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kk",
+   "qq": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=qq",
+   "kd": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kd",
+   "pli": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=pli",
+   "son": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=son",
+   "nl": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=nl",
+   "p4": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p4",
+   "tt": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=tt"
+  },
+  "클로드": "https://claude.ai/settings/usage",
+  "설계도": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html",
+  "독립": "https://github.com/para333311/paracano/blob/main/%EA%B8%B0%ED%9A%8D/20261218-%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8-%EB%8F%85%EB%A6%BD/1%ED%8C%90.md"
+ }
+}
