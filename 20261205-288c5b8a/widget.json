@@ -9,7 +9,7 @@
  "재고빈채널": [
   "es"
  ],
- "갱신": "12/31 11:17",
+ "갱신": "12/31 14:16",
  "타일": {
   "재고빈": 1,
   "런칭": 27,
@@ -23,15 +23,6 @@
   "숏": 116177
  },
  "런칭": [
-  {
-   "코드": "oh",
-   "이름": "심리학",
-   "d": 22,
-   "재고": 2,
-   "롱": 8631,
-   "숏": 4324,
-   "롱순위": 1
-  },
   {
    "코드": "ng",
    "이름": "노가리",
@@ -166,6 +157,15 @@
    "숏": 7
   },
   {
+   "코드": "oh",
+   "이름": "심리학",
+   "d": 0,
+   "재고": 2,
+   "롱": 8631,
+   "숏": 4324,
+   "롱순위": 1
+  },
+  {
    "코드": "sy",
    "이름": "어쩌다",
    "d": 0,
@@ -267,7 +267,6 @@
    "학교": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?f=%ED%95%99"
   },
   "채널": {
-   "oh": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=oh",
    "ng": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ng",
    "kk": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kk",
    "ca": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ca",
@@ -284,6 +283,7 @@
    "kz": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kz",
    "kp": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kp",
    "kd": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kd",
+   "oh": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=oh",
    "sy": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=sy",
    "tr": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=tr",
    "p2": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p2",
