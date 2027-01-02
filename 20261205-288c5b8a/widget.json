@@ -9,7 +9,7 @@
  "재고빈채널": [
   "p3"
  ],
- "갱신": "01/02 11:17",
+ "갱신": "01/02 14:17",
  "타일": {
   "재고빈": 1,
   "런칭": 31,
@@ -27,7 +27,7 @@
    "코드": "ng",
    "이름": "노가리",
    "d": 8,
-   "재고": 2,
+   "재고": 0,
    "롱": 3083,
    "숏": 8506,
    "롱순위": 4
@@ -191,14 +191,6 @@
    "숏": 5
   },
   {
-   "코드": "p3",
-   "이름": "판결문 뒷장",
-   "d": 0,
-   "재고": 0,
-   "롱": 0,
-   "숏": 3237
-  },
-  {
    "코드": "p2",
    "이름": "Pacemaker Run",
    "d": null,
@@ -206,6 +198,14 @@
    "롱": 36,
    "숏": 0,
    "롱순위": 11
+  },
+  {
+   "코드": "p3",
+   "이름": "판결문 뒷장",
+   "d": null,
+   "재고": 0,
+   "롱": 0,
+   "숏": 3237
   },
   {
    "코드": "ju",
@@ -321,8 +321,8 @@
    "tr": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=tr",
    "oh": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=oh",
    "kd": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kd",
-   "p3": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p3",
    "p2": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p2",
+   "p3": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p3",
    "ju": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ju",
    "yu": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=yu",
    "pli": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=pli",
