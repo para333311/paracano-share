@@ -1,17 +1,15 @@
 {
  "떡상시리즈": null,
  "볼채널": {
-  "코드": "sy",
-  "이름": "어쩌다",
-  "까닭": "지금 점검하는 중",
+  "코드": "sd",
+  "이름": "Hold On, Why",
+  "까닭": "개편 중 · 8단계까지",
   "손": "손 일 — kofiapara333311 OTP"
  },
- "재고빈채널": [
-  "sy"
- ],
- "갱신": "01/02 20:53",
+ "재고빈채널": [],
+ "갱신": "01/02 21:22",
  "타일": {
-  "재고빈": 1,
+  "재고빈": 0,
   "런칭": 31,
   "진행중": 1,
   "레디": 3,
@@ -31,14 +29,6 @@
    "롱": 3083,
    "숏": 8506,
    "롱순위": 4
-  },
-  {
-   "코드": "an",
-   "이름": "떡상쇼츠2",
-   "d": 7,
-   "재고": 4,
-   "롱": 0,
-   "숏": 2462
   },
   {
    "코드": "kk",
@@ -174,6 +164,14 @@
    "롱순위": 2
   },
   {
+   "코드": "an",
+   "이름": "떡상쇼츠2",
+   "d": 1,
+   "재고": 4,
+   "롱": 0,
+   "숏": 2462
+  },
+  {
    "코드": "kd",
    "이름": "Kann nicht sein",
    "d": 1,
@@ -185,7 +183,7 @@
    "코드": "sy",
    "이름": "어쩌다",
    "d": 0,
-   "재고": 0,
+   "재고": 1,
    "롱": 5676,
    "숏": 0,
    "롱순위": 1
@@ -302,7 +300,6 @@
   },
   "채널": {
    "ng": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ng",
-   "an": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=an",
    "kk": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kk",
    "ca": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=ca",
    "cm": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=cm",
@@ -319,6 +316,7 @@
    "kp": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kp",
    "tr": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=tr",
    "oh": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=oh",
+   "an": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=an",
    "kd": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=kd",
    "sy": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=sy",
    "p3": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p3",
@@ -331,7 +329,8 @@
    "p4": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=p4",
    "tt": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=tt",
    "sa": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=sa",
-   "s2": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=s2"
+   "s2": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=s2",
+   "sd": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html?c=sd"
   },
   "클로드": "https://claude.ai/settings/usage",
   "설계도": "https://para333311.github.io/paracano-share/20261205-288c5b8a/%EC%84%A4%EA%B3%84%EB%8F%84.html",
